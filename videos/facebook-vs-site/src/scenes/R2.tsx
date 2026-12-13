@@ -8,7 +8,7 @@ import { useCurrentFrame } from 'remotion';
 import { BEAT, SCENES } from '../timeline';
 import { C, FONT } from '../theme';
 import { EASE, ramp } from '../lib/Polish';
-import { Headline, Pop, SceneOut, cardStyle } from '../ui';
+import { Headline, Hl, SceneOut } from '../ui';
 
 const COLS = 10;
 const ROWS = 10;
@@ -29,10 +29,10 @@ export const R2: React.FC = () => {
   const cy = (ROWS - 1) / 2;
   const maxD = Math.hypot(cx, cy);
   const counterIn = ramp(frame, BEAT.abonnes - 2, 14, EASE.out);
-  const count = Math.round(10000 * ramp(frame, BEAT.abonnes - 2, 26, EASE.out));
 
   const dots = [];
   let rank = 0;
+  let litCount = 0;
   for (let r = 0; r < ROWS; r++) {
     for (let c = 0; c < COLS; c++) {
       const i = r * COLS + c;
@@ -48,6 +48,7 @@ export const R2: React.FC = () => {
       const pulse = reached ? Math.sin(Math.PI * ramp(frame, DIM0 + 12, 14, EASE.linear)) : 0;
       scale = scale * (1 - 0.18 * off) + 0.35 * pulse;
       const lit = w1 > 0.15 ? 1 - off : 0;
+      if (w1 > 0.15) litCount++;
       dots.push(
         <div
           key={i}
@@ -62,28 +63,36 @@ export const R2: React.FC = () => {
     }
   }
 
+  const count = litCount * 100;
+  const swapOut = ramp(frame, BEAT.moins - 6, 8, EASE.exit);
+  const swapIn = ramp(frame, BEAT.moins, 12, EASE.out);
+  const mark = ramp(frame, BEAT.moins + 10, 12, EASE.swift);
   return (
     <SceneOut at={SCENES.r2.to - 12}>
       <Headline at={SCENES.r2.from + 10} l1="Tes abonnés" l2="" hl="ne te voient pas" size={86} />
       <div
         style={{
-          position: 'absolute', left: 0, right: 0, top: 560, textAlign: 'center', opacity: counterIn,
+          position: 'absolute', left: 0, right: 0, top: 560, textAlign: 'center', opacity: counterIn * (1 - swapOut),
+          transform: `translateY(${(-24 * swapOut).toFixed(1)}px)`,
           font: `700 72px ${FONT.body}`, color: C.ink, fontVariantNumeric: 'tabular-nums',
         }}
       >
-        {count.toLocaleString('fr-FR').replace(/\s/g, ' ')} <span style={{ font: `500 44px ${FONT.body}`, color: C.muted }}>abonnés</span>
+        {count.toLocaleString('fr-FR').replace(/\s/g, '\u202f')} <span style={{ font: `500 44px ${FONT.body}`, color: C.muted }}>abonnés</span>
       </div>
+      {swapIn > 0 && (
+        <div
+          style={{
+            position: 'absolute', left: 0, right: 0, top: 548, textAlign: 'center', opacity: swapIn,
+            transform: `translateY(${(24 * (1 - swapIn)).toFixed(1)}px)`, font: `700 66px ${FONT.title}`, color: C.ink, letterSpacing: '-0.02em',
+          }}
+        >
+          <Hl p={mark}>
+            Moins d’<span style={{ fontFamily: FONT.body }}>1</span> sur <span style={{ fontFamily: FONT.body }}>10</span>
+          </Hl>{' '}
+          <span style={{ font: `500 40px ${FONT.body}`, color: C.muted }}>les voit</span>
+        </div>
+      )}
       {dots}
-      <div style={{ position: 'absolute', left: 150, right: 150, top: 1150 }}>
-        <Pop at={BEAT.moins}>
-          <div style={{ ...cardStyle(22), padding: '26px 36px', textAlign: 'center' }}>
-            <div style={{ font: `700 64px/1.1 ${FONT.title}`, color: C.ink }}>
-              Moins d’<span style={{ fontFamily: FONT.body }}>1</span> sur <span style={{ fontFamily: FONT.body }}>10</span>
-            </div>
-            <div style={{ font: `500 32px ${FONT.body}`, color: C.muted, marginTop: 6 }}>voit tes publications</div>
-          </div>
-        </Pop>
-      </div>
     </SceneOut>
   );
 };

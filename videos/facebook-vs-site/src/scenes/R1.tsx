@@ -113,8 +113,8 @@ export const R1: React.FC = () => {
 
       {/* threats around the rented page */}
       <Threat at={BEAT.regles} out={PREP - 6} text="Règles changées" style={{ left: 60, top: 700 }} />
-      <Threat at={BEAT.suspendre + 4} out={PREP - 6} text="Page suspendue" style={{ left: 500, top: 1010 }} />
-      <Threat at={BEAT.pirate} out={PREP - 6} text="Piratage" style={{ left: 90, top: 1170 }} />
+      <Threat at={BEAT.suspendre + 4} out={PREP - 6} text="Page suspendue" style={{ left: 450, top: 770 }} />
+      <Threat at={BEAT.pirate} out={PREP - 6} text="Piratage" style={{ left: 560, top: 1240 }} />
     </SceneOut>
   );
 };

@@ -48,7 +48,7 @@ export const Solution: React.FC = () => {
   const erase = clamp((t - 0.78) / 0.12);
   const pulse = t < 0.7 ? 0 : t < 0.78 ? Math.sin((Math.PI / 2) * ((t - 0.7) / 0.08)) : 1 - clamp((t - 0.78) / 0.08);
   const targetIn = ramp(frame, T0 + 6, 18, EASE.out);
-  const labelsOut = ramp(frame, T0 + 0.34 * LEN, 10, EASE.out);
+  const labelsOut = ramp(frame, T0 + 0.4 * LEN, 8, EASE.out);
   const mark = ramp(frame, BEAT.vendre + 14, 12, EASE.swift);
   // after the merge, the camera brings the site to the centre and closer (card: erase-phase pan)
   const settle = EASE.smooth(clamp((t - 0.8) / 0.16));
@@ -56,7 +56,7 @@ export const Solution: React.FC = () => {
   return (
     <SceneOut at={SCENES.solution.to - 10} dur={10}>
       {/* eyebrow + statement */}
-      <Grow at={T0 + 4} dur={16} style={{ position: 'absolute', left: MARGIN, top: 230 }}>
+      <Grow at={T0 + 14} dur={16} style={{ position: 'absolute', left: MARGIN, top: 230 }}>
         <div style={{ display: 'inline-block', font: `600 30px ${FONT.body}`, letterSpacing: '0.16em', color: C.ink, background: C.lime, padding: '8px 20px', borderRadius: 30 }}>
           LA SOLUTION
         </div>
@@ -110,7 +110,7 @@ export const Solution: React.FC = () => {
             >
               <Icon name={s.icon} size={60} color={C.ink} stroke={2} />
             </div>
-            <div style={{ position: 'absolute', left: '50%', top: 146, transform: 'translateX(-50%)', font: `600 28px ${FONT.body}`, color: C.ink2, whiteSpace: 'nowrap', opacity: 1 - labelsOut }}>
+            <div style={{ position: 'absolute', left: '50%', top: 146, transform: `translateX(-50%) scale(${(1 / Math.max(0.35, k)).toFixed(3)})`, transformOrigin: 'top center', font: `600 34px ${FONT.body}`, color: C.ink2, whiteSpace: 'nowrap', opacity: 1 - labelsOut }}>
               {s.label}
             </div>
           </div>
@@ -120,11 +120,11 @@ export const Solution: React.FC = () => {
       {/* target: the owned site */}
       <div
         style={{
-          position: 'absolute', left: TARGET.x, top: TARGET.y + 80 - 230 * settle, opacity: targetIn,
-          transform: `translate(-50%, -50%) scale(${((0.9 + 0.1 * targetIn) * (1 + 0.12 * pulse) * (1 + 0.55 * settle)).toFixed(4)})`,
+          position: 'absolute', left: TARGET.x, top: TARGET.y + 40 - 170 * settle, opacity: targetIn,
+          transform: `translate(-50%, -50%) scale(${((0.9 + 0.1 * targetIn) * (1 + 0.12 * pulse) * (1 + 0.3 * settle)).toFixed(4)})`,
         }}
       >
-        <SiteCard width={420} height={300} compact />
+        <SiteCard width={600} compact />
       </div>
     </SceneOut>
   );

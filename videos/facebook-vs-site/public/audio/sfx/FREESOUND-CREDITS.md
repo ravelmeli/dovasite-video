@@ -68,3 +68,7 @@ https://freesound.org/people/Korczu/sounds/648387/
 CC0-1.0: http://creativecommons.org/publicdomain/zero/1.0/
 Edits: None recorded; update if edited.
 ~~~
+
+## Modifications
+
+- `fs-388958-norm.mp3`, `fs-630019-norm.mp3`, `fs-878248-norm.mp3` : copies normalisées (crête à −1 dBFS) des fichiers d'origine.

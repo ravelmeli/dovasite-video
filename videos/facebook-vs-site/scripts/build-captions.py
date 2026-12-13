@@ -30,14 +30,10 @@ while i < len(toks):
     t = toks[i]
     w = fix.get(t["w"], t["w"])
     nxt = toks[i + 1]["w"] if i + 1 < len(toks) else ""
-    if re.fullmatch(r"[1-4]\.", w):          # "1." "2." … : spoken list numbers, shown by the section label
-        i += 1; continue
     if w == "Dova" and nxt == "site":
         out.append({"w": "Dovasite", "s": t["s"], "e": toks[i + 1]["e"]}); i += 2; continue
     if w.startswith("francs") and nxt == "CFA.":
         out.append({"w": "FCFA.", "s": t["s"], "e": toks[i + 1]["e"]}); i += 2; continue
-    if w == "francs,":
-        w = "FCFA,"
     if w == "restaurant":
         w = "« restaurant"
     if w == "Aqours":
@@ -74,20 +70,44 @@ for w in merged:
         if not w["w"].endswith("Akwa\u00a0»"):
             phrases.append(cur); cur = []
 if cur: phrases.append(cur)
-chunks = []
-for ph in phrases:
+WEAK = {"au", "de", "d'une", "le", "la", "les", "un", "une", "pour", "dans", "sur", "à", "ta", "tes",
+        "ton", "qu'une", "des", "et", "il", "c'est", "avec", "ou", "mais", "vers", "en", "Si", "Avant"}
+
+def cost(pieces):
+    c = 0
+    for pc in pieces:
+        txt = " ".join(x["w"] for x in pc)
+        c += max(0, len(txt) - 30) * 3 + max(0, len(pc) - 5) * 10
+        if pc[-1]["w"] in WEAK and pc is not pieces[-1]:
+            c += 25
+        if txt.count("«") != txt.count("»"):  # never split a quotation
+            c += 60
+    lens = [len(" ".join(x["w"] for x in pc)) for pc in pieces]
+    return c + (max(lens) - min(lens)) * 0.3
+
+def best_split(ph):
     n = len(ph)
     length = len(" ".join(x["w"] for x in ph))
-    parts = max(1, -(-n // 5), -(-length // 30))
-    parts = min(parts, n)
-    size = -(-n // parts)
-    # balanced split
-    k = 0
-    for p_ in range(parts):
-        take = round((n - k) / (parts - p_))
-        piece = ph[k:k + take]; k += take
-        if piece:
-            chunks.append({"s": piece[0]["s"], "e": piece[-1]["e"], "words": piece})
+    if n <= 5 and length <= 30:
+        return [ph]
+    best = None
+    for k in range(1, n):
+        cand = [ph[:k], ph[k:]]
+        sub = cand
+        c = cost(cand)
+        if best is None or c < best[0]:
+            best = (c, cand)
+        for j in range(k + 1, n):
+            cand3 = [ph[:k], ph[k:j], ph[j:]]
+            c3 = cost(cand3) + 8  # prefer fewer pieces
+            if c3 < best[0]:
+                best = (c3, cand3)
+    return best[1]
+
+chunks = []
+for ph in phrases:
+    for piece in best_split(ph):
+        chunks.append({"s": piece[0]["s"], "e": piece[-1]["e"], "words": piece})
 json.dump(chunks, open(root / "src" / "captions.json", "w"), ensure_ascii=False, indent=1)
 print(len(chunks), "chunks")
 for c in chunks:

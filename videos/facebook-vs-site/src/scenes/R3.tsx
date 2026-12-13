@@ -44,7 +44,7 @@ const Result: React.FC<{ url: string; title: string; stars: string; rating: stri
       }}
     >
       <Icon name="phone" size={30} />
-      {calling ? 'Appel…' : 'Appeler'}
+      {calling ? 'Appel en cours' : 'Appeler'}
     </div>
   </div>
 );
@@ -61,7 +61,7 @@ export const R3: React.FC = () => {
   const ptrIn = ramp(frame, CLICK - 30, 6, EASE.out);
   const ptrMove = ramp(frame, CLICK - 28, 22, EASE.swift);
   const ptrOut = ramp(frame, CLICK + 18, 8, EASE.out);
-  const px = mix(900, 840, ptrMove);
+  const px = mix(880, 800, ptrMove);
   const py = mix(1300, 850, ptrMove);
   const press = frame >= CLICK && frame < CLICK + 4 ? 0.88 : 1;
   const sel = ramp(frame, CLICK, 8, EASE.out);
@@ -84,7 +84,7 @@ export const R3: React.FC = () => {
       <Headline at={SCENES.r3.from + 10} l1="Introuvable" l2="sur " hl="Google" />
 
       {/* search bar */}
-      <Grow at={SCENES.r3.from + 24} dur={18} style={{ position: 'absolute', left: MARGIN, right: MARGIN, top: 560 }}>
+      <Grow at={SCENES.r3.from + 24} dur={18} style={{ position: 'absolute', left: MARGIN, right: 140, top: 560 }}>
         <div
           style={{
             height: 124, borderRadius: 62, background: C.card, display: 'flex', alignItems: 'center', gap: 24, padding: '0 40px',
@@ -101,9 +101,9 @@ export const R3: React.FC = () => {
       </Grow>
 
       {/* results */}
-      <div style={{ position: 'absolute', left: MARGIN, right: MARGIN, top: 730, display: 'flex', flexDirection: 'column', gap: 24 }}>
+      <div style={{ position: 'absolute', left: MARGIN, right: 140, top: 730, display: 'flex', flexDirection: 'column', gap: 24 }}>
         <Grow at={RESULTS} dur={18}>
-          <Result url="chez-tonton-ndole.cm" title="Chez Tonton Ndolé · Restaurant" stars="★★★★★" rating="4,8" info="Menu en ligne" selected={sel} calling={frame >= CLICK + 3} />
+          <Result url="chez-tonton-ndole.cm" title="Chez Tonton Ndolé" stars="★★★★★" rating="4,8" info="Menu en ligne" selected={sel} calling={frame >= CLICK + 3} />
         </Grow>
         <Grow at={RESULTS + 8} dur={18}>
           <Result url="petit-grill-akwa.cm" title="Le Petit Grill · Akwa" stars="★★★★☆" rating="4,4" info="Livraison" />
@@ -111,7 +111,7 @@ export const R3: React.FC = () => {
       </div>
 
       {/* your page: nowhere */}
-      <div style={{ position: 'absolute', left: MARGIN, right: MARGIN, top: 1130 }}>
+      <div style={{ position: 'absolute', left: MARGIN, right: 140, top: 1130 }}>
         <Pop at={BEAT.pasTaPage}>
           <div
             style={{

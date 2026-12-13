@@ -58,7 +58,12 @@
       "is_preview": true,
       "downloaded_at": "2026-12-13T14:15:48.078847+00:00",
       "license_checked_at": "2026-12-13T14:15:48.078859+00:00",
-      "changes": [],
+      "changes": [
+        {
+          "date": "2026-12-13",
+          "change": "peak-normalised to -1 dBFS -> fs-630019-norm.mp3 (ffmpeg volume filter, re-encoded MP3 q2)"
+        }
+      ],
       "analysis": {
         "codec": "mp3",
         "sample_rate": 44100,
@@ -94,7 +99,12 @@
       "is_preview": true,
       "downloaded_at": "2026-12-13T14:15:48.210885+00:00",
       "license_checked_at": "2026-12-13T14:15:48.210895+00:00",
-      "changes": [],
+      "changes": [
+        {
+          "date": "2026-12-13",
+          "change": "peak-normalised to -1 dBFS -> fs-878248-norm.mp3 (ffmpeg volume filter, re-encoded MP3 q2)"
+        }
+      ],
       "analysis": {
         "codec": "mp3",
         "sample_rate": 48000,
@@ -166,7 +176,12 @@
       "is_preview": true,
       "downloaded_at": "2026-12-13T14:15:50.252604+00:00",
       "license_checked_at": "2026-12-13T14:15:50.252616+00:00",
-      "changes": [],
+      "changes": [
+        {
+          "date": "2026-12-13",
+          "change": "peak-normalised to -1 dBFS -> fs-388958-norm.mp3 (ffmpeg volume filter, re-encoded MP3 q2)"
+        }
+      ],
       "analysis": {
         "codec": "mp3",
         "sample_rate": 44100,

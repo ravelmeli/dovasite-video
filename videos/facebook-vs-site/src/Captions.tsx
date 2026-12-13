@@ -27,8 +27,8 @@ export const Captions: React.FC = () => {
       style={{
         position: 'absolute',
         left: MARGIN - 20,
-        right: 120,
-        top: 1395,
+        right: 140,
+        bottom: 1920 - 1510,
         display: 'flex',
         justifyContent: 'center',
       }}
@@ -38,7 +38,7 @@ export const Captions: React.FC = () => {
           background: 'rgba(17,17,17,0.9)',
           borderRadius: 22,
           padding: '14px 26px 16px',
-          font: `600 50px/1.25 ${FONT.body}`,
+          font: `600 56px/1.22 ${FONT.body}`,
           color: '#fff',
           textAlign: 'center',
           transform: `translateY(${((1 - inP) * 14).toFixed(2)}px) scale(${(0.97 + 0.03 * inP).toFixed(4)})`,

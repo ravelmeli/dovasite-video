@@ -61,7 +61,7 @@ export const SocialCard: React.FC<{ width?: number; followers?: React.ReactNode;
 
 // Fictional business website (owned domain)
 export const SiteCard: React.FC<{ width?: number; height?: number; compact?: boolean }> = ({ width = 820, height = 640, compact = false }) => {
-  const k = compact ? 0.46 : 1;
+  const k = compact ? width / 900 : 1;
   return (
     <div style={{ ...cardStyle(16), width, height: compact ? undefined : height, overflow: 'hidden', position: 'relative' }}>
       {/* browser bar */}

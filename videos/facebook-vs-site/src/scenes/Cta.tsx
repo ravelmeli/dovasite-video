@@ -63,7 +63,8 @@ export const Cta: React.FC = () => {
   const shock = clamp((t - 0.28) / 0.1);
   const shift = SHIFT * EASE.swift(clamp((t - 0.34) / 0.13));
   const wm = EASE.out(clamp((t - 0.46) / 0.24));
-  const tag = clamp((t - 0.72) / 0.12);
+  // tagline lands with the voice ("en 7 jours"), not at the card's 0.72 (that would be 0.6 s late)
+  const tag = ramp(frame, BEAT.jours - 8, 12, EASE.out);
   const price = ramp(frame, BEAT.prix - 4, 12, EASE.out);
 
   const R = ICON_H * 0.62;
@@ -131,8 +132,8 @@ export const Cta: React.FC = () => {
         {/* tagline + price */}
         <div style={{ position: 'absolute', left: 0, right: 0, top: CY + 96, textAlign: 'center', opacity: tag }}>
           <div style={{ font: `600 48px ${FONT.title}`, color: C.lime }}>Ton site en <span style={{ fontFamily: FONT.body }}>7</span> jours</div>
-          <div style={{ font: `500 40px ${FONT.body}`, color: '#fff', marginTop: 10, opacity: price, transform: `translateY(${((1 - price) * 12).toFixed(1)}px)` }}>
-            à partir de <b style={{ fontWeight: 700 }}>59&#8239;000 FCFA</b>
+          <div style={{ font: `500 40px ${FONT.body}`, color: '#fff', marginTop: 14, opacity: price, transform: `translateY(${((1 - price) * 12).toFixed(1)}px)` }}>
+            à partir de <b style={{ font: `700 56px ${FONT.body}`, color: C.lime }}>59&#8239;000 FCFA</b>
           </div>
         </div>
       </div>
@@ -158,7 +159,7 @@ export const Cta: React.FC = () => {
         <Pop at={BEAT.n650 - 10} dur={14}>
           <div
             style={{
-              background: C.lime, borderRadius: 70, padding: '22px 44px', font: `700 66px ${FONT.body}`, color: C.ink,
+              background: C.lime, borderRadius: 70, padding: '20px 40px', font: `700 60px ${FONT.body}`, color: C.ink,
               boxShadow: `0 0 0 4px ${C.ink}, 0 20px 40px rgba(17,17,17,0.18)`, whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums',
             }}
           >

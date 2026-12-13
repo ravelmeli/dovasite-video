@@ -47,7 +47,8 @@ export const Hook: React.FC = () => {
   const dim = ramp(frame, LAND, 14, EASE.out);
 
   // headline: "Si Facebook ferme ta page…" → "Page suspendue = 0 client"
-  const swap = ramp(frame, BEAT.perds, 10, EASE.swift);
+  const swapOut = ramp(frame, BEAT.perds - 2, 6, EASE.exit);
+  const swap = ramp(frame, BEAT.perds + 4, 10, EASE.out);
   const mark = ramp(frame, BEAT.perds + 16, 12, EASE.swift);
 
   return (
@@ -56,8 +57,8 @@ export const Hook: React.FC = () => {
         {/* headline A */}
         <div
           style={{
-            position: 'absolute', left: MARGIN, right: 140, top: 250, opacity: 1 - swap,
-            transform: `translateY(${(-30 * swap).toFixed(1)}px)`,
+            position: 'absolute', left: MARGIN, right: 140, top: 250, opacity: 1 - swapOut,
+            transform: `translateY(${(-30 * swapOut).toFixed(1)}px)`,
             font: `700 92px/1.06 ${FONT.title}`, letterSpacing: '-0.02em', color: C.ink,
           }}
         >

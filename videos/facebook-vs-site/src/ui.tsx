@@ -182,3 +182,24 @@ export const Icon: React.FC<{ name: 'search' | 'lock' | 'phone' | 'chat' | 'mega
     </svg>
   );
 };
+
+// Big reason number filling the spoken "Un. / Deux. …" beat (silent viewing):
+// pops with overshoot, holds, then shrinks away before the scene content arrives.
+export const ReasonNumber: React.FC<{ at: number; n: number }> = ({ at, n }) => {
+  const frame = useCurrentFrame();
+  if (frame < at || frame > at + 24) return null;
+  const inP = ramp(frame, at, 10, EASE.overshoot);
+  const out = ramp(frame, at + 15, 8, EASE.exit);
+  return (
+    <div
+      style={{
+        position: 'absolute', left: 540, top: 930, width: 360, height: 360, marginLeft: -180, marginTop: -180, borderRadius: '50%',
+        background: C.lime, boxShadow: `0 0 0 8px ${C.ink}, 0 30px 60px rgba(17,17,17,0.18)`, display: 'grid', placeItems: 'center',
+        transform: `scale(${((0.5 + 0.5 * inP) * (1 - 0.6 * out)).toFixed(4)})`, opacity: 1 - out,
+        font: `700 240px/1 ${FONT.body}`, color: C.ink, paddingTop: 22,
+      }}
+    >
+      {n}
+    </div>
+  );
+};

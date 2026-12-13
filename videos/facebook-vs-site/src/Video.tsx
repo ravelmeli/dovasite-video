@@ -2,7 +2,7 @@ import React from 'react';
 import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame } from 'remotion';
 import { z } from 'zod';
 import { BEAT, SCENES, TOTAL, s } from './timeline';
-import { Paper, useFonts } from './ui';
+import { Paper, ReasonNumber, useFonts } from './ui';
 import { Captions } from './Captions';
 import { Hook } from './scenes/Hook';
 import { Constat } from './scenes/Constat';
@@ -30,8 +30,8 @@ const SHOTS: { key: keyof typeof SCENES; C: React.FC }[] = [
 // Sound events: [file, frame of the audible hit, volume, startFrom (frames into the file), length]
 // Hit frames are aligned to each file's measured energy peak (audio-manifest.json).
 const SFX: [string, number, number, number?, number?][] = [
-  ['fs-683031.mp3', BEAT.stampLand - 6, 0.85], // rubber-stamp thump, peak 0.185 s
-  ['fs-879272.mp3', BEAT.stampLand, 0.45], // low thud under the stamp
+  ['fs-683031.mp3', BEAT.stampLand - 6, 0.6], // rubber-stamp thump, peak 0.185 s
+  ['fs-879272.mp3', BEAT.stampLand, 0.3], // low thud under the stamp
   ['fs-878248.mp3', BEAT.faux, 0.5], // marker strike
   ['fs-60030.mp3', BEAT.demote - 4, 0.22], // title demotes (whoosh, peak 0.145 s)
   ['fs-388958.mp3', BEAT.comptoir - 2, 0.7],
@@ -51,7 +51,11 @@ const SFX: [string, number, number, number?, number?][] = [
   ['fs-879272.mp3', SCENES.cta.from + 28, 0.5], // logo brake
   ['fs-878248.mp3', BEAT.ecris + 12, 0.4], // marker underline
   ['fs-388958.mp3', BEAT.n650 - 10, 0.7], // number pill
-  // scene changes
+  // scene changes + reason numbers
+  ['fs-388958.mp3', s(10.42), 0.3],
+  ['fs-388958.mp3', s(23.04), 0.3],
+  ['fs-388958.mp3', s(31.38), 0.3],
+  ['fs-388958.mp3', s(39.54), 0.3],
   ['fs-878248.mp3', SCENES.r1.from, 0.3],
   ['fs-878248.mp3', SCENES.r2.from, 0.3],
   ['fs-878248.mp3', SCENES.r3.from, 0.3],
@@ -59,7 +63,16 @@ const SFX: [string, number, number, number?, number?][] = [
   ['fs-878248.mp3', SCENES.solution.from, 0.3],
 ];
 
+// peak-normalised copies (−1 dBFS) of the quiet files; volumes below are set for these copies
+const NORM: Record<string, string> = {
+  'fs-388958.mp3': 'fs-388958-norm.mp3',
+  'fs-630019.mp3': 'fs-630019-norm.mp3',
+  'fs-878248.mp3': 'fs-878248-norm.mp3',
+};
+
 const VOICE_END = s(68.45);
+// spoken "Un. / Deux. / Trois. / Quatre." (Whisper)
+const NUMBERS = [s(10.42), s(23.04), s(31.38), s(39.54)];
 
 export const Video: React.FC<z.infer<typeof schema>> = ({ bgm }) => {
   useFonts();
@@ -72,9 +85,10 @@ export const Video: React.FC<z.infer<typeof schema>> = ({ bgm }) => {
         return frame >= sc.from && frame < sc.to ? <C key={key} /> : null;
       })}
       <SectionLabel />
+      {NUMBERS.map((at, i) => <ReasonNumber key={i} at={at} n={i + 1} />)}
       <Captions />
 
-      <Audio src={staticFile('audio/voix-off.wav')} volume={1} />
+      <Audio src={staticFile('audio/voix-off.wav')} volume={0.9} />
       {bgm && (
         <Audio
           src={staticFile('audio/bgm.mp3')}
@@ -89,7 +103,7 @@ export const Video: React.FC<z.infer<typeof schema>> = ({ bgm }) => {
       )}
       {SFX.map(([file, at, vol, start = 0, len], i) => (
         <Sequence key={i} from={Math.max(0, at)} durationInFrames={len ?? 45} layout="none">
-          <Audio src={staticFile(`audio/sfx/${file}`)} volume={vol} startFrom={start} />
+          <Audio src={staticFile(`audio/sfx/${NORM[file] ?? file}`)} volume={vol} startFrom={start} />
         </Sequence>
       ))}
     </AbsoluteFill>

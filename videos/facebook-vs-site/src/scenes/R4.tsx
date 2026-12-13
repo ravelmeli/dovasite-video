@@ -1,6 +1,8 @@
 // Raison 4 — before-after-slider-scrub: same layout, two states stacked. 4f pull-back, 12f fast
-// swing to 76% (rebound to 70%), later a 48f slow sweep back to 40% (≈5:1 speed ratio) that stops
-// with the "after" still visible. Handle stretches with velocity (peak 1.18). "Before" is a
+// swing, rebound, later a 48f slow sweep back (≈5:1 speed ratio). Adaptation: the card's 76/70/40 %
+// stops would cut the e-mail values mid-word in a 860 px card, so the swing lands at 100 % (rebound
+// 96 %, past the end of every value) and the sweep ends at 4 %, both in empty gutters — the voice
+// line "une adresse Gmail… beaucoup moins" lands on the full "before" state. Handle stretches with velocity (peak 1.18). "Before" is a
 // credible unfinished state (soft focus, low contrast), not a deliberately ugly fake.
 import React from 'react';
 import { useCurrentFrame } from 'remotion';
@@ -16,15 +18,15 @@ const SWEEP = BEAT.gmail;
 const barAt = (f: number) => {
   if (f < SWING) return 8;
   if (f < SWING + 4) return mix(8, 5, ramp(f, SWING, 4, EASE.out));
-  if (f < SWING + 16) return mix(5, 76, ramp(f, SWING + 4, 12, EASE.snappy));
-  if (f < SWEEP) return mix(76, 70, ramp(f, SWING + 16, 8, EASE.swift));
-  return mix(70, 40, ramp(f, SWEEP, 48, EASE.swift));
+  if (f < SWING + 16) return mix(5, 100, ramp(f, SWING + 4, 12, EASE.snappy));
+  if (f < SWEEP) return mix(100, 96, ramp(f, SWING + 16, 8, EASE.swift));
+  return mix(96, 4, ramp(f, SWEEP, 48, EASE.swift));
 };
 
 type Row = { icon: 'globe' | 'mail' | 'pin' | 'star'; label: string; value: string; ok: boolean };
 const BEFORE: Row[] = [
   { icon: 'globe', label: 'Site web', value: 'aucun', ok: false },
-  { icon: 'mail', label: 'E-mail', value: 'mamango237@gmail.com', ok: false },
+  { icon: 'mail', label: 'E-mail', value: 'mama.ngo.000@gmail.com', ok: false },
   { icon: 'pin', label: 'Adresse', value: 'non renseignée', ok: false },
   { icon: 'star', label: 'Avis', value: 'aucun avis', ok: false },
 ];
@@ -95,7 +97,7 @@ export const R4: React.FC = () => {
       >
         {/* before (base layer): soft focus, desaturated, low contrast */}
         <div style={{ position: 'absolute', inset: 0, filter: 'saturate(0.35) contrast(0.85) blur(0.8px)' }}>
-          <Contact rows={BEFORE} name="Mama Ngo" chip="Gmail" pro={false} />
+          <Contact rows={BEFORE} name="Chez Mama Ngo" chip="Gmail" pro={false} />
         </div>
         {/* after: revealed left of the bar */}
         <div style={{ position: 'absolute', inset: 0, clipPath: `inset(0 ${(100 - x).toFixed(3)}% 0 0)` }}>
