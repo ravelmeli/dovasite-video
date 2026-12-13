@@ -33,7 +33,7 @@ Voir `comparaison-styles.png` (plans 1 et 5 pour chaque direction).
 - **B · Forêt Dovasite** : fond vert forêt, cartes blanches, citron pour les mots-clés. Le plus proche de l'identité du site.
 - **C · Papier clair** : fond blanc cassé, texte anthracite, surlignage citron. Pédagogique, très lisible, plus calme.
 
-Direction retenue : _en attente du client_.
+Direction retenue : **C · Papier clair** (choix du client).
 
 ## Zones de sécurité TikTok
 
