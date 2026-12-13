@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Styleframes · Ta page Facebook n'est pas un site web</title>
+<style>
+@font-face { font-family: Syne; font-weight: 600; src: url(fonts/syne-latin-600-normal.woff2); }
+@font-face { font-family: Syne; font-weight: 700; src: url(fonts/syne-latin-700-normal.woff2); }
+@font-face { font-family: Syne; font-weight: 800; src: url(fonts/syne-latin-800-normal.woff2); }
+@font-face { font-family: Poppins; font-weight: 400; src: url(fonts/poppins-latin-400-normal.woff2); }
+@font-face { font-family: Poppins; font-weight: 500; src: url(fonts/poppins-latin-500-normal.woff2); }
+@font-face { font-family: Poppins; font-weight: 600; src: url(fonts/poppins-latin-600-normal.woff2); }
+@font-face { font-family: Poppins; font-weight: 700; src: url(fonts/poppins-latin-700-normal.woff2); }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #555; display: flex; flex-wrap: wrap; gap: 40px; padding: 40px; font-family: Poppins, sans-serif; }
+
+/* ---------- Tokens par direction ---------- */
+.dirA { --bg: #111111; --bg2: #1b1b1b; --card: #242424; --cardText: #ffffff; --muted: #a7a7a7;
+        --text: #ffffff; --accent: #CEF043; --accentText: #111111; --line: #313131; --danger: #ff5a4e;
+        --glow: radial-gradient(60% 40% at 50% 42%, rgba(206,240,67,.16), transparent 70%); }
+.dirB { --bg: #304633; --bg2: #263a29; --card: #ffffff; --cardText: #111111; --muted: #6d786f;
+        --text: #ffffff; --accent: #CEF043; --accentText: #111111; --line: #dfe5dc; --danger: #e5483d;
+        --glow: radial-gradient(70% 45% at 50% 40%, rgba(155,166,157,.35), transparent 70%); }
+.dirC { --bg: #F3F4EE; --bg2: #e8eae1; --card: #ffffff; --cardText: #111111; --muted: #7a7f76;
+        --text: #111111; --accent: #CEF043; --accentText: #111111; --line: #e2e4dc; --danger: #e5483d;
+        --glow: radial-gradient(70% 45% at 50% 40%, rgba(206,240,67,.28), transparent 70%); }
+
+.frame { width: 1080px; height: 1920px; position: relative; overflow: hidden; background: var(--bg); color: var(--text); }
+.frame::before { content: ""; position: absolute; inset: 0; background: var(--glow); }
+.frame::after { /* grain léger */ content: ""; position: absolute; inset: 0; opacity: .05; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.frame > * { position: absolute; z-index: 1; }
+
+/* Étiquette de direction (hors vidéo, juste pour la comparaison) */
+.tag { top: 24px; left: 24px; font: 600 22px Poppins; padding: 8px 18px; border-radius: 40px; background: rgba(127,127,127,.25); color: var(--text); }
+
+/* Compteur de raison 1/4 */
+.counter { top: 190px; left: 90px; display: flex; align-items: center; gap: 14px; font: 700 30px Syne; color: var(--text); }
+.counter b { display: inline-grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; background: var(--accent); color: var(--accentText); font: 700 38px Poppins; }
+.counter span { opacity: .6; }
+
+.headline { left: 90px; right: 140px; font: 700 92px/1.04 Syne; letter-spacing: -1px; }
+.num { font-family: Poppins; font-weight: 700; }
+.headline .hl { color: var(--accentText); background: var(--accent); padding: 0 14px; border-radius: 18px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.dirA .headline .hl, .dirB .headline .hl { }
+
+/* Sous-titres TikTok */
+.sub { left: 90px; right: 140px; top: 1430px; text-align: center; font: 600 46px/1.3 Poppins; }
+.sub span { background: rgba(0,0,0,.72); color: #fff; padding: 6px 18px; border-radius: 14px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.sub em { font-style: normal; color: #CEF043; }
+
+/* ---------- Carte page sociale fictive ---------- */
+.social { left: 130px; width: 820px; background: var(--card); color: var(--cardText); border-radius: 36px; overflow: hidden;
+  box-shadow: 0 40px 90px rgba(0,0,0,.35), 0 0 0 1px var(--line); }
+.cover { height: 250px; background: linear-gradient(135deg, #e9a23b, #c0522d 60%, #6b2a1d); position: relative; }
+.cover::after { content: "🍲"; position: absolute; right: 50px; bottom: 30px; font-size: 120px; opacity: .9; }
+.avatar { position: absolute; top: 175px; left: 50px; width: 150px; height: 150px; border-radius: 50%; background: #fff3dc;
+  border: 8px solid var(--card); display: grid; place-items: center; font: 700 46px Poppins; color: #c0522d; }
+.sbody { padding: 95px 50px 44px; }
+.sname { font: 700 50px Poppins; }
+.smeta { font: 400 30px Poppins; color: var(--muted); margin-top: 6px; }
+.sfollow { display: flex; align-items: baseline; gap: 14px; margin-top: 28px; }
+.sfollow b { font: 700 84px Poppins; }
+.sfollow span { font: 500 32px Poppins; color: var(--muted); }
+.sbtns { display: flex; gap: 18px; margin-top: 30px; }
+.sbtns div { flex: 1; text-align: center; padding: 20px; border-radius: 18px; font: 600 30px Poppins; background: rgba(127,127,127,.14); }
+.sbtns div:first-child { background: #1f6feb; color: #fff; }
+.stamp { left: 540px; top: 930px; transform: translateX(-50%) rotate(-10deg); white-space: nowrap; border: 10px solid var(--danger); color: var(--danger); border-radius: 22px;
+  padding: 10px 34px; font: 700 64px Syne; letter-spacing: 1px; background: rgba(255,255,255,.06); text-transform: uppercase;
+  box-shadow: 0 0 0 4px rgba(0,0,0,.04); mix-blend-mode: normal; }
+.dim { filter: saturate(.25) brightness(.82); }
+
+/* ---------- Recherche ---------- */
+.search { left: 90px; right: 90px; height: 128px; border-radius: 64px; background: var(--card); color: var(--cardText);
+  display: flex; align-items: center; gap: 26px; padding: 0 44px; font: 500 46px Poppins; box-shadow: 0 24px 60px rgba(0,0,0,.28), 0 0 0 3px var(--accent); }
+.search svg { flex: none; }
+.caret { display: inline-block; width: 4px; height: 52px; background: var(--cardText); margin-left: 4px; vertical-align: -8px; }
+.results { left: 90px; right: 90px; display: flex; flex-direction: column; gap: 22px; }
+.res { background: var(--card); color: var(--cardText); border-radius: 28px; padding: 30px 38px; box-shadow: 0 16px 40px rgba(0,0,0,.18), 0 0 0 1px var(--line); }
+.res .url { font: 500 26px Poppins; color: var(--muted); display: flex; align-items: center; gap: 14px; }
+.res .url i { width: 40px; height: 40px; border-radius: 50%; background: var(--bg2); display: inline-block; }
+.res .t { font: 600 38px Poppins; color: #1a55c9; margin-top: 8px; }
+.dirA .res .t { color: #8fb4ff; }
+.res .d { font: 400 27px/1.4 Poppins; color: var(--muted); margin-top: 6px; }
+.res .stars { color: #f2a60c; font-size: 26px; }
+.missing { left: 90px; right: 90px; border: 4px dashed var(--danger); border-radius: 28px; padding: 26px 38px; display: flex; align-items: center; gap: 22px;
+  font: 600 36px Poppins; color: var(--text); background: rgba(229,72,61,.08); }
+.missing b { color: var(--danger); font: 800 44px Syne; }
+
+.brand { right: 90px; bottom: 300px; height: 44px; opacity: .9; }
+.dirC .brand { filter: invert(1) hue-rotate(180deg) brightness(.15); }
+</style>
+</head>
+<body>
+<script>
+const dirs = [
+  ['dirA', 'A · Nuit citron'],
+  ['dirB', 'B · Forêt Dovasite'],
+  ['dirC', 'C · Papier clair'],
+];
+const search = `<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.6-4.6"/></svg>`;
+for (const [cls, label] of dirs) {
+  document.body.insertAdjacentHTML('beforeend', `
+  <div class="frame ${cls}" id="${cls}-hook">
+    <div class="tag">${label} · Plan 1</div>
+    <div class="headline" style="top:200px">Page suspendue<br>= <span class="hl"><span class="num">0</span> client</span></div>
+    <div class="social" style="top:560px">
+      <div class="cover"></div>
+      <div class="avatar">MN</div>
+      <div class="sbody">
+        <div class="sname">Chez Mama Ngo</div>
+        <div class="smeta">Restaurant · Akwa, Douala</div>
+        <div class="sfollow"><b>0</b><span>abonnés <s style="opacity:.6">12 400</s></span></div>
+        <div class="sbtns"><div>Suivre</div><div>Message</div></div>
+      </div>
+    </div>
+    <div class="stamp">Page suspendue</div>
+    <div class="sub"><span>Si Facebook ferme ta page demain… <em>tu perds tous tes clients.</em></span></div>
+  </div>
+  <div class="frame ${cls}" id="${cls}-google">
+    <div class="tag">${label} · Plan 5</div>
+    <div class="counter"><b>3</b><span>/ 4</span></div>
+    <div class="headline" style="top:290px">Introuvable<br>sur <span class="hl">Google</span></div>
+    <div class="search" style="top:600px">${search}<span>restaurant à Akwa<i class="caret"></i></span></div>
+    <div class="results" style="top:780px">
+      <div class="res"><div class="url"><i></i>chez-tonton-ndole.cm</div><div class="t">Chez Tonton Ndolé · Restaurant à Akwa</div><div class="d"><span class="stars">★★★★★</span> 4,8 · Menu, prix et réservation en ligne</div></div>
+      <div class="res"><div class="url"><i></i>petit-grill-akwa.cm</div><div class="t">Le Petit Grill · Poisson braisé, Akwa</div><div class="d"><span class="stars">★★★★☆</span> 4,4 · Ouvert jusqu'à 23 h · Livraison</div></div>
+    </div>
+    <div class="missing" style="top:1210px"><b>✕</b>Chez Mama Ngo : introuvable</div>
+    <div class="sub"><span>Il trouve des sites web. <em>Pas ta page.</em></span></div>
+    <img class="brand" src="logo-dovasite.png">
+  </div>`);
+}
+</script>
+</body>
+</html>
