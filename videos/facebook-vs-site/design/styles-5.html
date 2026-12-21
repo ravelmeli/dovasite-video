@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>5 nouveaux styles · Dovasite TikTok</title>
+<style>
+@font-face { font-family: Syne; font-weight: 600; src: url(fonts/syne-latin-600-normal.woff2); }
+@font-face { font-family: Syne; font-weight: 700; src: url(fonts/syne-latin-700-normal.woff2); }
+@font-face { font-family: Syne; font-weight: 800; src: url(fonts/syne-latin-800-normal.woff2); }
+@font-face { font-family: Poppins; font-weight: 400; src: url(fonts/poppins-latin-400-normal.woff2); }
+@font-face { font-family: Poppins; font-weight: 500; src: url(fonts/poppins-latin-500-normal.woff2); }
+@font-face { font-family: Poppins; font-weight: 600; src: url(fonts/poppins-latin-600-normal.woff2); }
+@font-face { font-family: Poppins; font-weight: 700; src: url(fonts/poppins-latin-700-normal.woff2); }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #555; display: flex; flex-wrap: wrap; gap: 40px; padding: 40px; font-family: Poppins, sans-serif; }
+
+/* Charte Dovasite : citron #CEF043 / #C3F627, forêt #304633, sauge #9BA69D, encre #111111, Syne + Poppins */
+.frame { --lime: #CEF043; --ink: #111111; --forest: #304633; --sage: #9BA69D; --red: #e5483d;
+  width: 1080px; height: 1920px; position: relative; overflow: hidden; background: var(--bg); color: var(--text); }
+.frame > * { position: absolute; z-index: 2; }
+.frame .bgdeco { z-index: 0; inset: 0; }
+.tag { top: 24px; left: 24px; font: 600 22px Poppins; padding: 8px 18px; border-radius: 40px; background: rgba(127,127,127,.3); color: var(--text); z-index: 9; }
+
+.headline { left: 90px; right: 140px; font: 700 92px/1.06 Syne; letter-spacing: -1px; }
+.headline .ln { display: inline; }
+.num { font-family: Poppins; font-weight: 700; }
+.hl { color: var(--ink); background: var(--lime); padding: 0 14px; border-radius: 18px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+
+.counter { left: 90px; display: flex; align-items: center; gap: 18px; font: 700 30px Syne; }
+.counter b { display: inline-grid; place-items: center; width: 84px; height: 84px; border-radius: 50%; background: var(--lime); color: var(--ink); font: 700 46px Poppins; }
+
+.sub { left: 70px; right: 140px; top: 1400px; text-align: center; font: 600 52px/1.32 Poppins; }
+.sub span { background: rgba(17,17,17,.9); color: #fff; padding: 6px 20px; border-radius: 16px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.sub em { font-style: normal; color: #CEF043; }
+
+/* Carte page sociale fictive */
+.social { left: 130px; width: 820px; background: #fff; color: #111; border-radius: 36px; overflow: hidden; box-shadow: 0 40px 90px rgba(0,0,0,.3); }
+.cover { height: 230px; background: linear-gradient(135deg, #e9a23b, #c0522d 60%, #6b2a1d); position: relative; }
+.avatar { position: absolute; top: 160px; left: 50px; width: 150px; height: 150px; border-radius: 50%; background: #fff3dc; border: 8px solid #fff;
+  display: grid; place-items: center; font: 700 46px Poppins; color: #c0522d; }
+.sbody { padding: 92px 50px 42px; }
+.sname { font: 700 50px Poppins; }
+.smeta { font: 400 30px Poppins; color: #7a7f76; margin-top: 6px; }
+.sfollow { display: flex; align-items: baseline; gap: 14px; margin-top: 24px; }
+.sfollow b { font: 700 84px Poppins; }
+.sfollow span { font: 500 32px Poppins; color: #7a7f76; }
+.sbtns { display: flex; gap: 18px; margin-top: 26px; }
+.sbtns div { flex: 1; text-align: center; padding: 20px; border-radius: 18px; font: 600 30px Poppins; background: #eef0ea; }
+.sbtns div:first-child { background: #1f6feb; color: #fff; }
+.stamp { left: 540px; top: 960px; transform: translateX(-50%) rotate(-10deg); white-space: nowrap; border: 10px solid var(--red); color: var(--red);
+  border-radius: 22px; padding: 10px 34px; font: 700 64px Syne; text-transform: uppercase; background: rgba(255,255,255,.75); }
+
+/* Recherche */
+.search { left: 90px; right: 140px; height: 120px; border-radius: 60px; background: #fff; color: #111; display: flex; align-items: center; gap: 24px;
+  padding: 0 40px; font: 500 44px Poppins; box-shadow: 0 24px 60px rgba(0,0,0,.22), 0 0 0 4px var(--lime); }
+.caret { display: inline-block; width: 4px; height: 50px; background: #111; margin-left: 4px; vertical-align: -8px; }
+.results { left: 90px; right: 140px; display: flex; flex-direction: column; gap: 22px; }
+.res { background: #fff; color: #111; border-radius: 28px; padding: 28px 36px; box-shadow: 0 16px 40px rgba(0,0,0,.14); }
+.res .url { font: 500 26px Poppins; color: #7a7f76; display: flex; align-items: center; gap: 14px; }
+.res .url i { width: 38px; height: 38px; border-radius: 50%; background: #e8eae1; display: inline-block; }
+.res .t { font: 600 36px Poppins; color: #1a55c9; margin-top: 8px; }
+.res .d { font: 400 27px/1.4 Poppins; color: #7a7f76; margin-top: 6px; }
+.res .stars { color: #f2a60c; }
+.missing { left: 90px; right: 140px; border: 4px dashed var(--red); border-radius: 28px; padding: 24px 36px; display: flex; align-items: center; gap: 22px;
+  font: 600 36px Poppins; background: rgba(229,72,61,.1); }
+.missing b { color: var(--red); font: 800 44px Syne; }
+.brand { right: 140px; top: 1290px; height: 48px; }
+
+/* =========================================================
+   D · Néo-brutal citron : fond citron, bords encre épais, ombres pleines décalées
+   ========================================================= */
+.dirD { --bg: #CEF043; --text: #111; }
+.dirD .bgdeco { background-image: radial-gradient(#111 1.6px, transparent 1.8px); background-size: 36px 36px; opacity: .13; }
+.dirD .headline { font-weight: 800; }
+.dirD .hl { background: #fff; border: 6px solid #111; border-radius: 14px; box-shadow: 10px 10px 0 #111; padding: 0 16px; }
+.dirD .social, .dirD .search, .dirD .res, .dirD .missing { border: 6px solid #111; box-shadow: 16px 16px 0 #111; border-radius: 20px; }
+.dirD .search { border-radius: 20px; }
+.dirD .missing { border-style: solid; background: #fff; }
+.dirD .stamp { background: var(--red); color: #fff; border: 6px solid #111; box-shadow: 12px 12px 0 #111; border-radius: 12px; }
+.dirD .counter b { background: #111; color: var(--lime); border-radius: 14px; box-shadow: 8px 8px 0 #fff; }
+.dirD .sub span { background: #111; border-radius: 10px; }
+.dirD .avatar { border-color: #111; border-width: 6px; }
+.dirD .cover { border-bottom: 6px solid #111; }
+.dirD .brand { filter: brightness(0); }
+
+/* =========================================================
+   E · Tableau craie : fond vert forêt façon ardoise, traits craie citron dessinés à la main
+   ========================================================= */
+.dirE { --bg: #2b3f2e; --text: #F3F4EE; }
+.dirE .bgdeco { background:
+  radial-gradient(80% 50% at 30% 20%, rgba(255,255,255,.07), transparent 70%),
+  radial-gradient(60% 40% at 80% 80%, rgba(255,255,255,.05), transparent 70%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); opacity: .55; }
+.dirE .hl { background: none; color: var(--lime); padding: 0 4px 18px; border-radius: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 24' preserveAspectRatio='none'%3E%3Cpath d='M4 16 C60 6 120 20 180 10 S270 8 296 14' fill='none' stroke='%23CEF043' stroke-width='6' stroke-linecap='round' opacity='.9'/%3E%3Cpath d='M10 20 C80 12 150 22 220 14 S280 14 292 18' fill='none' stroke='%23CEF043' stroke-width='3' stroke-linecap='round' opacity='.6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-size: 100% 26px; background-position: 0 100%; }
+.dirE .social, .dirE .res, .dirE .search { transform: rotate(-1.5deg); box-shadow: 0 30px 60px rgba(0,0,0,.35); }
+.dirE .res:nth-child(2) { transform: rotate(1deg); }
+.dirE .search { box-shadow: 0 30px 60px rgba(0,0,0,.35); }
+.dirE .missing { border: none; background: none; color: #F3F4EE; }
+.dirE .missing b { color: #ff7a6e; }
+.dirE .stamp { background: rgba(43,63,46,.85); color: #ff7a6e; border-color: #ff7a6e; border-style: dashed; }
+.dirE .counter { color: #F3F4EE; }
+.dirE .counter b { background: none; border: 5px solid var(--lime); color: var(--lime); }
+.dirE .chalk { z-index: 3; }
+
+/* =========================================================
+   F · Éditorial magazine : blanc, grands chiffres, filets fins, citron en bande étroite
+   ========================================================= */
+.dirF { --bg: #ffffff; --text: #111; }
+.dirF .bgdeco { background:
+  linear-gradient(#111, #111) 90px 150px / 900px 3px no-repeat,
+  linear-gradient(#111, #111) 90px 1370px / 900px 3px no-repeat; }
+.dirF .headline { font: 800 84px/1.0 Syne; letter-spacing: -2px; right: 90px; text-transform: uppercase; }
+.dirF .hl { background: linear-gradient(transparent 62%, var(--lime) 62%, var(--lime) 92%, transparent 92%); padding: 0 6px; border-radius: 0; }
+.dirF .social, .dirF .search, .dirF .res, .dirF .missing { border-radius: 0; box-shadow: none; border: 3px solid #111; }
+.dirF .sbtns div { border-radius: 0; }
+.dirF .stamp { border-radius: 0; background: #fff; }
+.dirF .counter { top: 170px !important; align-items: flex-start; }
+.dirF .counter b { width: auto; height: auto; background: none; border-radius: 0; font: 700 260px/0.8 Poppins; letter-spacing: -12px; color: #111; -webkit-text-stroke: 0; }
+.dirF .counter span { font: 600 28px Poppins; text-transform: uppercase; letter-spacing: 4px; margin-top: 18px; border-top: 10px solid var(--lime); padding-top: 12px; }
+.dirF.g .headline { font-size: 72px; }
+.dirF .kicker { left: 90px; top: 172px; font: 600 26px Poppins; letter-spacing: 6px; text-transform: uppercase; }
+.dirF .sub span { border-radius: 0; }
+.dirF .brand { filter: brightness(0); }
+
+/* =========================================================
+   G · Wax géométrique : fond encre, bandes de motifs inspirés du wax aux couleurs Dovasite
+   ========================================================= */
+.dirG { --bg: #111; --text: #fff; }
+.dirG .wax { z-index: 1; left: 0; right: 0; height: 120px;
+  background:
+    radial-gradient(circle at 60px 60px, #CEF043 0 18px, #111 19px 28px, #9BA69D 29px 38px, #111 39px 46px, transparent 47px) 0 0 / 120px 120px,
+    conic-gradient(from 45deg at 50% 50%, #304633 0 25%, #CEF043 0 50%, #304633 0 75%, #CEF043 0) 0 0 / 120px 120px; }
+.dirG .wax.b { background:
+    radial-gradient(circle at 60px 60px, #111 0 14px, #CEF043 15px 24px, #111 25px 32px, transparent 33px) 0 0 / 120px 120px,
+    linear-gradient(45deg, #304633 25%, #9BA69D 25% 50%, #304633 50% 75%, #9BA69D 75%) 0 0 / 60px 60px; }
+.dirG .bgdeco { background: radial-gradient(70% 40% at 50% 45%, rgba(206,240,67,.12), transparent 70%); }
+.dirG .social, .dirG .res, .dirG .search { box-shadow: 0 0 0 8px #304633, 0 40px 80px rgba(0,0,0,.6); }
+.dirG .missing { color: #fff; background: rgba(229,72,61,.16); }
+.dirG .stamp { background: #fff; }
+
+/* =========================================================
+   H · Collage autocollants : papier kraft, éléments découpés, scotch, étiquettes inclinées
+   ========================================================= */
+.dirH { --bg: #e9dfcb; --text: #111; }
+.dirH .bgdeco { background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .35  0 0 0 0 .25  0 0 0 0 .1  0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.dirH .headline .ln { display: inline-block; background: #111; color: #fff; padding: 4px 22px 10px; margin: 6px 0; transform: rotate(-2deg);
+  box-shadow: 0 10px 20px rgba(0,0,0,.25); }
+.dirH .headline .ln + br + .ln { transform: rotate(1.5deg); margin-left: 40px; }
+.dirH .hl { border-radius: 0; padding: 0 10px; }
+.dirH .social, .dirH .res, .dirH .search, .dirH .missing { border: 12px solid #fff; box-shadow: 0 18px 34px rgba(60,40,10,.35); }
+.dirH .social { transform: rotate(2deg); border-radius: 26px; }
+.dirH .res { transform: rotate(-1.2deg); }
+.dirH .res:nth-child(2) { transform: rotate(1.4deg); }
+.dirH .missing { background: #fff; border-style: solid; border-color: #fff; transform: rotate(-2deg); }
+.dirH .tape { z-index: 4; width: 220px; height: 64px; background: rgba(206,240,67,.75); box-shadow: 0 2px 6px rgba(0,0,0,.12);
+  clip-path: polygon(3% 0, 97% 6%, 100% 94%, 2% 100%, 0 50%); }
+.dirH .stamp { background: var(--red); color: #fff; border: 8px solid #fff; border-radius: 120px; padding: 18px 50px; box-shadow: 0 16px 30px rgba(0,0,0,.3); }
+.dirH .counter b { border-radius: 14px; transform: rotate(-6deg); border: 6px solid #fff; box-shadow: 0 10px 20px rgba(0,0,0,.25); }
+.dirH .brand { filter: brightness(0); }
+</style>
+</head>
+<body>
+<script>
+const S = `<svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.6-4.6"/></svg>`;
+const chalkCircle = (l, t, w, h) => `<svg class="chalk" style="left:${l}px;top:${t}px" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><path d="M${w*.12} ${h*.2} C${w*.4} ${-h*.05} ${w*1.02} ${h*.1} ${w*.96} ${h*.55} S${w*.2} ${h*1.05} ${w*.05} ${h*.6} S${w*.3} ${h*.06} ${w*.6} ${h*.08}" fill="none" stroke="#CEF043" stroke-width="7" stroke-linecap="round" opacity=".85"/></svg>`;
+const chalkArrow = (l, t) => `<svg class="chalk" style="left:${l}px;top:${t}px" width="200" height="160" viewBox="0 0 200 160"><path d="M20 20 C80 30 140 60 160 130" fill="none" stroke="#F3F4EE" stroke-width="7" stroke-linecap="round"/><path d="M128 112 L162 136 L176 96" fill="none" stroke="#F3F4EE" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+const styles = [
+  { cls: 'dirD', label: 'D · Néo-brutal citron' },
+  { cls: 'dirE', label: 'E · Tableau craie',
+    hook: chalkArrow(780, 380), google: chalkCircle(60, 1180, 960, 170) },
+  { cls: 'dirF', label: 'F · Éditorial magazine', hook: `<div class="kicker">Dovasite · Leçon n° 1</div>` },
+  { cls: 'dirG', label: 'G · Wax géométrique',
+    hook: `<div class="wax" style="top:0"></div><div class="wax b" style="top:1800px"></div>`,
+    google: `<div class="wax b" style="top:0"></div><div class="wax" style="top:1800px"></div>` },
+  { cls: 'dirH', label: 'H · Collage autocollants',
+    hook: `<div class="tape" style="left:430px;top:525px;transform:rotate(-4deg)"></div>`,
+    google: `<div class="tape" style="left:120px;top:742px;transform:rotate(-8deg);width:160px"></div><div class="tape" style="left:780px;top:1000px;transform:rotate(10deg);width:160px"></div>` },
+];
+
+for (const st of styles) {
+  const top = st.cls === 'dirF' ? 240 : 200;
+  document.body.insertAdjacentHTML('beforeend', `
+  <div class="frame ${st.cls}">
+    <div class="bgdeco"></div>
+    <div class="tag">${st.label} · Accroche</div>
+    ${st.hook || ''}
+    <div class="headline" style="top:${top}px"><span class="ln">Page suspendue</span><br><span class="ln">= <span class="hl"><span class="num">0</span> client</span></span></div>
+    <div class="social" style="top:${st.cls === 'dirF' ? 520 : 580}px">
+      <div class="cover"></div><div class="avatar">MN</div>
+      <div class="sbody">
+        <div class="sname">Chez Mama Ngo</div>
+        <div class="smeta">Restaurant · Akwa, Douala</div>
+        <div class="sfollow"><b>0</b><span>abonnés <s style="opacity:.6">12 400</s></span></div>
+        <div class="sbtns"><div>Suivre</div><div>Message</div></div>
+      </div>
+    </div>
+    <div class="stamp">Page suspendue</div>
+    <div class="sub"><span>Si Facebook ferme ta page demain… <em>tu perds tous tes clients.</em></span></div>
+  </div>
+  <div class="frame g ${st.cls}">
+    <div class="bgdeco"></div>
+    <div class="tag">${st.label} · Raison 3</div>
+    ${st.google || ''}
+    <div class="counter" style="top:190px"><b>3</b><span>Raison</span></div>
+    <div class="headline" style="top:${st.cls === 'dirF' ? 390 : 310}px"><span class="ln">Introuvable</span><br><span class="ln">sur <span class="hl">Google</span></span></div>
+    <div class="search" style="top:${st.cls === 'dirF' ? 660 : 620}px">${S}<span>restaurant à Akwa<i class="caret"></i></span></div>
+    <div class="results" style="top:${st.cls === 'dirF' ? 810 : 790}px">
+      <div class="res"><div class="url"><i></i>chez-tonton-ndole.cm</div><div class="t">Chez Tonton Ndolé · Akwa</div><div class="d"><span class="stars">★★★★★</span> 4,8 · Menu et réservation</div></div>
+      <div class="res"><div class="url"><i></i>petit-grill-akwa.cm</div><div class="t">Le Petit Grill · Poisson braisé</div><div class="d"><span class="stars">★★★★☆</span> 4,4 · Ouvert jusqu'à 23 h</div></div>
+    </div>
+    <div class="missing" style="top:${st.cls === 'dirF' ? 1250 : 1220}px"><b>✕</b>Chez Mama Ngo : introuvable</div>
+    <div class="sub" style="top:1430px"><span>Il trouve des sites web. <em>Pas ta page.</em></span></div>
+  </div>`);
+}
+</script>
+</body>
+</html>

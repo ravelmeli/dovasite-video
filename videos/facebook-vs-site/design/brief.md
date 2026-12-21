@@ -38,3 +38,13 @@ Direction retenue : **C · Papier clair** (choix du client).
 ## Zones de sécurité TikTok
 
 Rien d'important sous y = 1500 px (légende et boutons TikTok) ni dans les 140 px de droite (icônes).
+
+## 5 styles supplémentaires (21/12/2026)
+
+Voir `comparaison-5-styles.png` (source : `styles-5.html`), même charte Dovasite, plans « Accroche » et « Raison 3 ».
+
+- **D · Néo-brutal citron** : fond citron, bords noirs épais, ombres pleines décalées. Très percutant.
+- **E · Tableau craie** : ardoise vert forêt, soulignés et flèches à la craie citron. Ton « leçon ».
+- **F · Éditorial magazine** : blanc, titres en capitales, filets fins, grand numéro de raison. Sobre et premium.
+- **G · Wax géométrique** : fond noir, bandes de motifs inspirés du wax en citron, forêt et sauge. Ancrage local.
+- **H · Collage autocollants** : papier kraft, titres en bandes découpées, scotch citron, cartes inclinées. Ludique, fait main.
