@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { AbsoluteFill, continueRender, delayRender, staticFile, useCurrentFrame } from 'remotion';
 import { C, FONT, MARGIN } from './theme';
 import { EASE, Grain, ramp, softShadow } from './lib/Polish';
+import { Words } from './fx';
 
 // ───────── Fonts (self-hosted Syne + Poppins, registered synchronously) ─────────
 const FACES: [string, number, string][] = [
@@ -89,14 +90,10 @@ export const Pop: React.FC<{ at: number; dur?: number; children: React.ReactNode
   );
 };
 
-// Scene exit: ease-in upward + fade (12f), applied to a whole scene
-export const SceneOut: React.FC<{ at: number; children: React.ReactNode; dur?: number }> = ({ at, children, dur = 12 }) => {
-  const frame = useCurrentFrame();
-  const p = ramp(frame, at, dur, EASE.exit);
-  return (
-    <AbsoluteFill style={{ opacity: 1 - p, transform: `translateY(${(-60 * p).toFixed(2)}px)` }}>{children}</AbsoluteFill>
-  );
-};
+// Scene exit: cuts are now carried by whips / the reason iris (see Video.tsx), so scenes no longer fade out.
+export const SceneOut: React.FC<{ at: number; children: React.ReactNode; dur?: number }> = ({ children }) => (
+  <AbsoluteFill>{children}</AbsoluteFill>
+);
 
 // Lime marker highlight behind a word (ink text stays readable on paper)
 export const Hl: React.FC<{ children: React.ReactNode; p?: number }> = ({ children, p = 1 }) => (
@@ -118,30 +115,38 @@ export const Hl: React.FC<{ children: React.ReactNode; p?: number }> = ({ childr
   </span>
 );
 
-// Scene headline: two lines, Syne 700, second line carries the lime marker
-export const Headline: React.FC<{ at: number; l1: React.ReactNode; l2?: React.ReactNode; hl?: React.ReactNode; top?: number; size?: number }> = ({
+// Scene headline: two lines, Syne 700, blur-slide word by word; the lime marker sweeps once the last word lands
+export const Headline: React.FC<{ at: number; l1: string; l2?: string; hl?: string; top?: number; size?: number }> = ({
   at,
   l1,
-  l2,
+  l2 = '',
   hl,
   top = 290,
   size = 92,
 }) => {
   const frame = useCurrentFrame();
-  const mark = ramp(frame, at + 14, 12, EASE.swift);
+  const n1 = l1.split(' ').filter(Boolean).length;
+  const n2 = l2.split(' ').filter(Boolean).length;
+  const at2 = at + n1 * 4 + 4;
+  const atHl = at2 + n2 * 4;
+  const nHl = hl ? hl.split(' ').filter(Boolean).length : 0;
+  const mark = ramp(frame, atHl + (nHl - 1) * 4 + 14, 12, EASE.swift);
   const line: React.CSSProperties = { font: `700 ${size}px/1.06 ${FONT.title}`, letterSpacing: '-0.02em', color: C.ink };
   return (
     <div style={{ position: 'absolute', left: MARGIN, right: 140, top }}>
-      <Grow at={at} dur={18}>
-        <div style={line}>{l1}</div>
-      </Grow>
+      <div style={line}>
+        <Words text={l1} at={at} />
+      </div>
       {(l2 || hl) && (
-        <Grow at={at + 4} dur={18}>
-          <div style={{ ...line, marginTop: 6 }}>
-            {l2}
-            {hl && <Hl p={mark}>{hl}</Hl>}
-          </div>
-        </Grow>
+        <div style={{ ...line, marginTop: 6 }}>
+          {l2 && <Words text={l2} at={at2} />}
+          {l2 ? ' ' : ''}
+          {hl && (
+            <Hl p={mark}>
+              <Words text={hl} at={atHl} />
+            </Hl>
+          )}
+        </div>
       )}
     </div>
   );

@@ -10,6 +10,7 @@ import { BEAT, SCENES } from '../timeline';
 import { C, FONT, MARGIN } from '../theme';
 import { EASE, mix, ramp } from '../lib/Polish';
 import { Grow, Hl, Icon, SceneOut } from '../ui';
+import { Words } from '../fx';
 import { SiteCard } from './Cards';
 
 const T0 = SCENES.solution.from;
@@ -47,7 +48,7 @@ export const Solution: React.FC = () => {
   const conv = inOutCubic(clamp((t - 0.34) / 0.4));
   const erase = clamp((t - 0.78) / 0.12);
   const pulse = t < 0.7 ? 0 : t < 0.78 ? Math.sin((Math.PI / 2) * ((t - 0.7) / 0.08)) : 1 - clamp((t - 0.78) / 0.08);
-  const targetIn = ramp(frame, T0 + 6, 18, EASE.out);
+  const targetIn = ramp(frame, T0 + 8, 18, EASE.out); // after the whip, clear of the captions
   const labelsOut = ramp(frame, T0 + 0.4 * LEN, 8, EASE.out);
   const mark = ramp(frame, BEAT.vendre + 14, 12, EASE.swift);
   // after the merge, the camera brings the site to the centre and closer (card: erase-phase pan)
@@ -56,20 +57,18 @@ export const Solution: React.FC = () => {
   return (
     <SceneOut at={SCENES.solution.to - 10} dur={10}>
       {/* eyebrow + statement */}
-      <Grow at={T0 + 14} dur={16} style={{ position: 'absolute', left: MARGIN, top: 230 }}>
+      <Grow at={T0 - 4} dur={16} style={{ position: 'absolute', left: MARGIN, top: 230 }}>
         <div style={{ display: 'inline-block', font: `600 30px ${FONT.body}`, letterSpacing: '0.16em', color: C.ink, background: C.lime, padding: '8px 20px', borderRadius: 30 }}>
           LA SOLUTION
         </div>
       </Grow>
       <div style={{ position: 'absolute', left: MARGIN, right: 140, top: 310, font: `700 88px/1.06 ${FONT.title}`, letterSpacing: '-0.02em', color: C.ink }}>
-        <Grow at={BEAT.attirer - 2} dur={18}>
-          <div>Facebook attire.</div>
-        </Grow>
-        <Grow at={BEAT.vendre} dur={18}>
-          <div style={{ marginTop: 6 }}>
-            <Hl p={mark}>Ton site vend.</Hl>
-          </div>
-        </Grow>
+        <div><Words text="Facebook attire." at={BEAT.attirer - 4} /></div>
+        <div style={{ marginTop: 6 }}>
+          <Hl p={mark}>
+            <Words text="Ton site vend." at={BEAT.vendre - 2} />
+          </Hl>
+        </div>
       </div>
 
       {/* curves */}

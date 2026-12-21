@@ -4,16 +4,29 @@ import { useCurrentFrame } from 'remotion';
 import { BEAT } from '../timeline';
 import { C, FONT, MARGIN } from '../theme';
 import { EASE, ramp } from '../lib/Polish';
-import { Grow, cardStyle } from '../ui';
+import { cardStyle } from '../ui';
+import { Enter3D, Float } from '../fx';
 import { MarkerStroke } from './Marker';
 
 export const Constat: React.FC = () => {
   const frame = useCurrentFrame();
-  const out = ramp(frame, BEAT.demote, 12, EASE.exit); // exits as the title takes off
+  // tossed away (ease-in, rotating) as the "4 raisons" title takes off
+  const out = ramp(frame, BEAT.demote - 2, 14, EASE.exit);
+  // shudder when the marker strikes
+  const hit = frame - BEAT.faux;
+  const jolt = hit >= 0 && hit < 12 ? 9 * Math.exp(-hit / 3) * Math.sin(hit * 1.9) : 0;
   const fade = ramp(frame, BEAT.faux + 4, 10, EASE.out);
+  const slam = ramp(frame, BEAT.faux + 2, 7, EASE.snappy); // FAUX badge drops onto the card
   return (
-    <div style={{ position: 'absolute', inset: 0, opacity: 1 - out, transform: `translateY(${(-50 * out).toFixed(1)}px)` }}>
-      <Grow at={BEAT.beaucoup + 2} dur={20} style={{ position: 'absolute', left: MARGIN, right: MARGIN, top: 380 }}>
+    <div
+      style={{
+        position: 'absolute', inset: 0, opacity: 1 - out * out,
+        transform: `translate(${(-1100 * out + jolt).toFixed(1)}px, ${(260 * out).toFixed(1)}px) rotate(${(-24 * out + jolt * 0.15).toFixed(2)}deg)`,
+        transformOrigin: '50% 40%',
+      }}
+    >
+      <Enter3D at={BEAT.beaucoup - 2} dur={26} style={{ position: 'absolute', left: MARGIN, right: MARGIN, top: 380 }}>
+      <Float amp={6} seed={2}>
         <div style={{ ...cardStyle(12), padding: '56px 56px 52px', position: 'relative' }}>
           <div
             style={{
@@ -32,11 +45,12 @@ export const Constat: React.FC = () => {
           </div>
           <div style={{ font: `500 34px ${FONT.body}`, color: C.muted, marginTop: 26 }}>— beaucoup d’entreprises au Cameroun</div>
         </div>
-      </Grow>
-      {fade > 0 && (
+      </Float>
+      </Enter3D>
+      {frame >= BEAT.faux + 2 && (
         <div
           style={{
-            position: 'absolute', right: MARGIN + 40, top: 345, transform: `rotate(6deg) scale(${(0.7 + 0.3 * fade).toFixed(3)})`, opacity: fade,
+            position: 'absolute', right: MARGIN + 40, top: 345, transform: `rotate(${(6 + 10 * (1 - slam)).toFixed(2)}deg) scale(${(2.4 - 1.4 * slam).toFixed(3)})`, opacity: Math.min(1, slam * 3),
             background: C.danger, color: '#fff', font: `700 44px ${FONT.title}`, padding: '10px 28px', borderRadius: 40, letterSpacing: '0.02em',
           }}
         >

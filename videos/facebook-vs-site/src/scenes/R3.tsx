@@ -7,6 +7,7 @@ import { BEAT, SCENES } from '../timeline';
 import { C, FONT, MARGIN } from '../theme';
 import { EASE, mix, ramp } from '../lib/Polish';
 import { Grow, Headline, Icon, Pop, SceneOut, cardStyle } from '../ui';
+import { Enter3D } from '../fx';
 
 const QUERY = 'restaurant à Akwa';
 const TYPE0 = BEAT.restaurant;
@@ -79,9 +80,19 @@ export const R3: React.FC = () => {
     );
   };
 
+  // "nope" head-shake of the missing entry
+  const nt = frame - (BEAT.pasTaPage + 6);
+  const no = nt >= 0 && nt < 20 ? 16 * Math.exp(-nt / 5) * Math.sin(nt * 1.6) : 0;
+  // camera: leans into the search bar while the query is typed, pulls back to reveal the results
+  const zin = ramp(frame, TYPE0 - 14, 18, EASE.smooth);
+  const zout = ramp(frame, RESULTS - 8, 20, EASE.smooth);
+  const zoom = 1 + 0.08 * (zin - zout);
+  // small push toward the competitor at the click
+  const clickPush = ramp(frame, CLICK - 2, 10, EASE.out) * (1 - ramp(frame, CLICK + 14, 16, EASE.smooth));
   return (
     <SceneOut at={SCENES.r3.to - 12}>
-      <Headline at={SCENES.r3.from + 10} l1="Introuvable" l2="sur " hl="Google" />
+      <div style={{ position: 'absolute', inset: 0, transformOrigin: '515px 622px', transform: `scale(${(zoom + 0.03 * clickPush).toFixed(4)})` }}>
+      <Headline at={SCENES.r3.from + 5} l1="Introuvable" l2="sur " hl="Google" />
 
       {/* search bar */}
       <Grow at={SCENES.r3.from + 24} dur={18} style={{ position: 'absolute', left: MARGIN, right: 140, top: 560 }}>
@@ -102,16 +113,16 @@ export const R3: React.FC = () => {
 
       {/* results */}
       <div style={{ position: 'absolute', left: MARGIN, right: 140, top: 730, display: 'flex', flexDirection: 'column', gap: 24 }}>
-        <Grow at={RESULTS} dur={18}>
+        <Enter3D at={RESULTS} dur={20} rise={90} tilt={24}>
           <Result url="chez-tonton-ndole.cm" title="Chez Tonton Ndolé" stars="★★★★★" rating="4,8" info="Menu en ligne" selected={sel} calling={frame >= CLICK + 3} />
-        </Grow>
-        <Grow at={RESULTS + 8} dur={18}>
+        </Enter3D>
+        <Enter3D at={RESULTS + 6} dur={20} rise={90} tilt={24}>
           <Result url="petit-grill-akwa.cm" title="Le Petit Grill · Akwa" stars="★★★★☆" rating="4,4" info="Livraison" />
-        </Grow>
+        </Enter3D>
       </div>
 
       {/* your page: nowhere */}
-      <div style={{ position: 'absolute', left: MARGIN, right: 140, top: 1130 }}>
+      <div style={{ position: 'absolute', left: MARGIN, right: 140, top: 1130, transform: `translateX(${no.toFixed(2)}px)` }}>
         <Pop at={BEAT.pasTaPage}>
           <div
             style={{
@@ -136,6 +147,7 @@ export const R3: React.FC = () => {
           <path d="M5 3l14 8-6 1.5L10 19z" fill="#fff" stroke={C.ink} strokeWidth={1.6} strokeLinejoin="round" />
         </svg>
       )}
+      </div>
     </SceneOut>
   );
 };

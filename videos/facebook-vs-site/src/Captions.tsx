@@ -47,12 +47,21 @@ export const Captions: React.FC = () => {
         }}
       >
         {ch.words.map((w, i) => {
-          const active = t >= w.s - 0.04 && t < (ch.words[i + 1]?.s ?? ch.e + 0.45);
+          const nx = ch.words[i + 1];
+          const active = t >= w.s - 0.04 && t < (nx ? nx.s - 0.04 : ch.e + 0.45);
           return (
-            <span key={i} style={{ color: active ? C.lime : '#fff' }}>
+            <React.Fragment key={i}>
+            <span
+              style={{
+                color: active ? C.lime : '#fff', display: 'inline-block',
+                // spoken word kicks up slightly as it lights
+                transform: active ? `translateY(${(-6 * (1 - ramp(frame, Math.round((w.s - 0.04) * 30), 7, EASE.out))).toFixed(2)}px)` : undefined,
+              }}
+            >
               {w.w}
-              {i < ch.words.length - 1 ? ' ' : ''}
             </span>
+            {i < ch.words.length - 1 ? ' ' : ''}
+            </React.Fragment>
           );
         })}
       </div>

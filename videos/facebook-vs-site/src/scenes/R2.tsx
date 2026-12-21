@@ -47,6 +47,8 @@ export const R2: React.FC = () => {
       }
       const pulse = reached ? Math.sin(Math.PI * ramp(frame, DIM0 + 12, 14, EASE.linear)) : 0;
       scale = scale * (1 - 0.18 * off) + 0.35 * pulse;
+      // grid assembles diagonally as the iris opens
+      scale *= ramp(frame, SCENES.r2.from + 12 + (r + c) * 1.1, 12, EASE.overshoot);
       const lit = w1 > 0.15 ? 1 - off : 0;
       if (w1 > 0.15) litCount++;
       dots.push(
@@ -69,7 +71,7 @@ export const R2: React.FC = () => {
   const mark = ramp(frame, BEAT.moins + 10, 12, EASE.swift);
   return (
     <SceneOut at={SCENES.r2.to - 12}>
-      <Headline at={SCENES.r2.from + 10} l1="Tes abonnés" l2="" hl="ne te voient pas" size={86} />
+      <Headline at={SCENES.r2.from + 5} l1="Tes abonnés" l2="" hl="ne te voient pas" size={86} />
       <div
         style={{
           position: 'absolute', left: 0, right: 0, top: 560, textAlign: 'center', opacity: counterIn * (1 - swapOut),

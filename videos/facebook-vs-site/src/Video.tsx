@@ -2,7 +2,9 @@ import React from 'react';
 import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame } from 'remotion';
 import { z } from 'zod';
 import { BEAT, SCENES, TOTAL, s } from './timeline';
-import { Paper, ReasonNumber, useFonts } from './ui';
+import { Paper, useFonts } from './ui';
+import { Iris, WHIP_LEAD, WHIP_LEN, whipP } from './fx';
+import { EASE, SpeedBlur } from './lib/Polish';
 import { Captions } from './Captions';
 import { Hook } from './scenes/Hook';
 import { Constat } from './scenes/Constat';
@@ -51,16 +53,13 @@ const SFX: [string, number, number, number?, number?][] = [
   ['fs-879272.mp3', SCENES.cta.from + 28, 0.5], // logo brake
   ['fs-878248.mp3', BEAT.ecris + 12, 0.4], // marker underline
   ['fs-388958.mp3', BEAT.n650 - 10, 0.7], // number pill
-  // scene changes + reason numbers
-  ['fs-388958.mp3', s(10.42), 0.3],
-  ['fs-388958.mp3', s(23.04), 0.3],
-  ['fs-388958.mp3', s(31.38), 0.3],
-  ['fs-388958.mp3', s(39.54), 0.3],
-  ['fs-878248.mp3', SCENES.r1.from, 0.3],
-  ['fs-878248.mp3', SCENES.r2.from, 0.3],
-  ['fs-878248.mp3', SCENES.r3.from, 0.3],
-  ['fs-878248.mp3', SCENES.r4.from, 0.3],
-  ['fs-878248.mp3', SCENES.solution.from, 0.3],
+  // reason irises: whoosh as the disc covers, tick as it lands in the progress bar
+  ...[SCENES.r1.from, SCENES.r2.from, SCENES.r3.from, SCENES.r4.from].flatMap((c) => [
+    ['fs-60030.mp3', c - 7, 0.32] as [string, number, number],
+    ['fs-388958.mp3', c + 21, 0.35] as [string, number, number],
+  ]),
+  // whip-pans
+  ...[SCENES.constat.from, SCENES.solution.from, SCENES.cta.from].map((c) => ['fs-878248.mp3', c - 3, 0.5] as [string, number, number]),
 ];
 
 // peak-normalised copies (−1 dBFS) of the quiet files; volumes below are set for these copies
@@ -71,8 +70,22 @@ const NORM: Record<string, string> = {
 };
 
 const VOICE_END = s(68.45);
-// spoken "Un. / Deux. / Trois. / Quatre." (Whisper)
-const NUMBERS = [s(10.42), s(23.04), s(31.38), s(39.54)];
+// reason cuts are hidden under the lime iris; the other cuts are vertical whip-pans
+const CUTS = [SCENES.r1.from, SCENES.r2.from, SCENES.r3.from, SCENES.r4.from];
+const WHIPS: number[] = [SCENES.constat.from, SCENES.solution.from, SCENES.cta.from];
+const H = 1920;
+// vertical offset of a scene (null = not rendered). Whip: both scenes ride one continuous strip.
+const sceneY = (key: keyof typeof SCENES, f: number): number | null => {
+  const sc = SCENES[key];
+  const inWhip = WHIPS.includes(sc.from);
+  const outWhip = WHIPS.includes(sc.to);
+  const start = sc.from - (inWhip ? WHIP_LEAD : 0);
+  const stop = sc.to + (outWhip ? WHIP_LEN - WHIP_LEAD : 0);
+  if (f < start || f >= stop) return null;
+  if (inWhip && f < start + WHIP_LEN) return H * (1 - whipP(f - start));
+  if (outWhip && f >= sc.to - WHIP_LEAD) return -H * whipP(f - (sc.to - WHIP_LEAD));
+  return 0;
+};
 
 export const Video: React.FC<z.infer<typeof schema>> = ({ bgm }) => {
   useFonts();
@@ -81,11 +94,24 @@ export const Video: React.FC<z.infer<typeof schema>> = ({ bgm }) => {
     <AbsoluteFill>
       <Paper />
       {SHOTS.map(({ key, C }) => {
+        const y0 = sceneY(key, frame);
+        if (y0 === null) return null;
         const sc = SCENES[key];
-        return frame >= sc.from && frame < sc.to ? <C key={key} /> : null;
+        const vy = (sceneY(key, frame + 0.5) ?? y0) - (sceneY(key, frame - 0.5) ?? y0);
+        // slow continuous push-in over the whole scene (camera never fully still)
+        const push = 1 + 0.04 * EASE.smooth(Math.max(0, Math.min(1, (frame - sc.from) / (sc.to - sc.from))));
+        return (
+          <SpeedBlur key={key} vx={0} vy={vy} amount={0.085} max={64}>
+            <AbsoluteFill style={{ transform: `translateY(${y0.toFixed(2)}px) scale(${push.toFixed(4)})`, transformOrigin: '50% 46%' }}>
+              <C />
+            </AbsoluteFill>
+          </SpeedBlur>
+        );
       })}
       <SectionLabel />
-      {NUMBERS.map((at, i) => <ReasonNumber key={i} at={at} n={i + 1} />)}
+      {CUTS.map((cut, i) => (
+        <Iris key={i} cut={cut} n={i + 1} slot={{ x: 420 + i * 80 + 35, y: 205 }} />
+      ))}
       <Captions />
 
       <Audio src={staticFile('audio/voix-off.wav')} volume={0.9} />

@@ -72,13 +72,16 @@ export const R4: React.FC = () => {
   const x = barAt(frame);
   const vel = barAt(frame + 0.5) - barAt(frame - 0.5);
   const stretch = 1 + Math.min(0.18, Math.abs(vel) * 0.03);
-  const cardIn = ramp(frame, SCENES.r4.from + 30, 18, EASE.out);
+  const cardIn = ramp(frame, SCENES.r4.from + 26, 24, EASE.snappy);
   const barIn = ramp(frame, SWING - 14, 10, EASE.out);
   const bx = (CARD.w * x) / 100;
+  const float = 6 * Math.sin((2 * Math.PI * frame) / 96 + 0.4);
+  // the card lifts a little while the "pro" state is fully shown
+  const win = ramp(frame, SWING + 14, 12, EASE.out) * (1 - ramp(frame, SWEEP, 30, EASE.smooth));
 
   return (
     <SceneOut at={SCENES.r4.to - 12}>
-      <Headline at={SCENES.r4.from + 10} l1="Pas de site," l2="" hl="pas de confiance" size={84} />
+      <Headline at={SCENES.r4.from + 5} l1="Pas de site," l2="" hl="pas de confiance" size={84} />
 
       {/* order value */}
       <div style={{ position: 'absolute', left: 0, right: 0, top: 545, display: 'flex', justifyContent: 'center' }}>
@@ -92,7 +95,8 @@ export const R4: React.FC = () => {
       <div
         style={{
           position: 'absolute', left: CARD.left, top: CARD.top, width: CARD.w, height: CARD.h,
-          opacity: cardIn, transform: `translateY(${((1 - cardIn) * 40).toFixed(1)}px)`,
+          opacity: Math.min(1, cardIn * 2.2), transformOrigin: 'center top',
+          transform: `perspective(1800px) translateY(${((1 - cardIn) * 170 + float).toFixed(1)}px) rotateX(${((1 - cardIn) * 30).toFixed(2)}deg) scale(${(0.88 + 0.12 * cardIn + 0.025 * win).toFixed(4)})`,
         }}
       >
         {/* before (base layer): soft focus, desaturated, low contrast */}
