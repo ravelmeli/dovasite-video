@@ -8,7 +8,7 @@ import { useCurrentFrame } from 'remotion';
 import { BEAT, SCENES } from '../timeline';
 import { C, FONT } from '../theme';
 import { EASE, ramp } from '../lib/Polish';
-import { Headline, Hl, SceneOut } from '../ui';
+import { Hl, SceneOut } from '../ui';
 
 const COLS = 10;
 const ROWS = 10;
@@ -56,8 +56,8 @@ export const R2: React.FC = () => {
           key={i}
           style={{
             position: 'absolute', left: LEFT + c * (DOT + GAP), top: TOP + r * (DOT + GAP), width: DOT, height: DOT, borderRadius: '50%',
-            background: lit > 0.5 ? C.lime : C.dotOff,
-            boxShadow: lit > 0.5 ? `inset 0 0 0 4px ${C.ink}` : 'none',
+            background: lit > 0.5 ? C.lime : 'rgba(255,255,255,0.14)',
+            boxShadow: lit > 0.5 ? `inset 0 0 0 4px ${C.forest}, 0 0 18px rgba(206,240,67,0.35)` : 'none',
             transform: `scale(${scale.toFixed(4)})`,
           }}
         />,
@@ -71,15 +71,14 @@ export const R2: React.FC = () => {
   const mark = ramp(frame, BEAT.moins + 10, 12, EASE.swift);
   return (
     <SceneOut at={SCENES.r2.to - 12}>
-      <Headline at={SCENES.r2.from + 5} l1="Tes abonnés" l2="" hl="ne te voient pas" size={86} />
       <div
         style={{
           position: 'absolute', left: 0, right: 0, top: 560, textAlign: 'center', opacity: counterIn * (1 - swapOut),
           transform: `translateY(${(-24 * swapOut).toFixed(1)}px)`,
-          font: `700 72px ${FONT.body}`, color: C.ink, fontVariantNumeric: 'tabular-nums',
+          font: `700 72px ${FONT.body}`, color: '#F4F6EE', fontVariantNumeric: 'tabular-nums',
         }}
       >
-        {count.toLocaleString('fr-FR').replace(/\s/g, '\u202f')} <span style={{ font: `500 44px ${FONT.body}`, color: C.muted }}>abonnés</span>
+        {count.toLocaleString('fr-FR').replace(/\s/g, '\u202f')} <span style={{ font: `500 44px ${FONT.body}`, color: '#A9B8AB' }}>abonnés</span>
       </div>
       {swapIn > 0 && (
         <div
@@ -91,7 +90,7 @@ export const R2: React.FC = () => {
           <Hl p={mark}>
             Moins d’<span style={{ fontFamily: FONT.body }}>1</span> sur <span style={{ fontFamily: FONT.body }}>10</span>
           </Hl>{' '}
-          <span style={{ font: `500 40px ${FONT.body}`, color: C.muted }}>les voit</span>
+          <span style={{ font: `500 40px ${FONT.body}`, color: '#A9B8AB' }}>les voit</span>
         </div>
       )}
       {dots}

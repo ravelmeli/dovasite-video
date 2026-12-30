@@ -51,7 +51,7 @@ const Group: React.FC<{ g: number; fs: number; at: number; children: React.React
 export const Cta: React.FC = () => {
   const frame = useCurrentFrame();
   const t = (frame - T0) / LEN;
-  const panelIn = ramp(frame, T0, 12, EASE.out);
+  const panelIn = ramp(frame, T0 - 8, 14, EASE.out); // already there under the push-through blur
 
   // ring collapse + heal
   const col = inOut(clamp(t / 0.28));

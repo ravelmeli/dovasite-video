@@ -25,7 +25,7 @@ export const Constat: React.FC = () => {
         transformOrigin: '50% 40%',
       }}
     >
-      <Enter3D at={BEAT.beaucoup - 2} dur={26} style={{ position: 'absolute', left: MARGIN, right: MARGIN, top: 380 }}>
+      <Enter3D at={BEAT.beaucoup - 2} dur={26} style={{ position: 'absolute', left: MARGIN, right: MARGIN, top: 720 }}>
       <Float amp={6} seed={2}>
         <div style={{ ...cardStyle(12), padding: '56px 56px 52px', position: 'relative' }}>
           <div
@@ -50,7 +50,7 @@ export const Constat: React.FC = () => {
       {frame >= BEAT.faux + 2 && (
         <div
           style={{
-            position: 'absolute', right: MARGIN + 40, top: 345, transform: `rotate(${(6 + 10 * (1 - slam)).toFixed(2)}deg) scale(${(2.4 - 1.4 * slam).toFixed(3)})`, opacity: Math.min(1, slam * 3),
+            position: 'absolute', right: MARGIN + 40, top: 685, transform: `rotate(${(6 + 10 * (1 - slam)).toFixed(2)}deg) scale(${(2.4 - 1.4 * slam).toFixed(3)})`, opacity: Math.min(1, slam * 3),
             background: C.danger, color: '#fff', font: `700 44px ${FONT.title}`, padding: '10px 28px', borderRadius: 40, letterSpacing: '0.02em',
           }}
         >

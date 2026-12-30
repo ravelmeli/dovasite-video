@@ -6,11 +6,10 @@
 // cubic (no getPointAtLength), so frame 0 cannot jump. Target sits on an opaque card (hides line ends).
 import React from 'react';
 import { useCurrentFrame } from 'remotion';
-import { BEAT, SCENES } from '../timeline';
-import { C, FONT, MARGIN } from '../theme';
+import { SCENES } from '../timeline';
+import { C, FONT } from '../theme';
 import { EASE, mix, ramp } from '../lib/Polish';
-import { Grow, Hl, Icon, SceneOut } from '../ui';
-import { Words } from '../fx';
+import { Icon, SceneOut } from '../ui';
 import { SiteCard } from './Cards';
 
 const T0 = SCENES.solution.from;
@@ -50,27 +49,11 @@ export const Solution: React.FC = () => {
   const pulse = t < 0.7 ? 0 : t < 0.78 ? Math.sin((Math.PI / 2) * ((t - 0.7) / 0.08)) : 1 - clamp((t - 0.78) / 0.08);
   const targetIn = ramp(frame, T0 + 8, 18, EASE.out); // after the whip, clear of the captions
   const labelsOut = ramp(frame, T0 + 0.4 * LEN, 8, EASE.out);
-  const mark = ramp(frame, BEAT.vendre + 14, 12, EASE.swift);
   // after the merge, the camera brings the site to the centre and closer (card: erase-phase pan)
   const settle = EASE.smooth(clamp((t - 0.8) / 0.16));
 
   return (
     <SceneOut at={SCENES.solution.to - 10} dur={10}>
-      {/* eyebrow + statement */}
-      <Grow at={T0 - 4} dur={16} style={{ position: 'absolute', left: MARGIN, top: 230 }}>
-        <div style={{ display: 'inline-block', font: `600 30px ${FONT.body}`, letterSpacing: '0.16em', color: C.ink, background: C.lime, padding: '8px 20px', borderRadius: 30 }}>
-          LA SOLUTION
-        </div>
-      </Grow>
-      <div style={{ position: 'absolute', left: MARGIN, right: 140, top: 310, font: `700 88px/1.06 ${FONT.title}`, letterSpacing: '-0.02em', color: C.ink }}>
-        <div><Words text="Facebook attire." at={BEAT.attirer - 4} /></div>
-        <div style={{ marginTop: 6 }}>
-          <Hl p={mark}>
-            <Words text="Ton site vend." at={BEAT.vendre - 2} />
-          </Hl>
-        </div>
-      </div>
-
       {/* curves */}
       <svg width={1080} height={1920} style={{ position: 'absolute', left: 0, top: 0, overflow: 'visible' }}>
         {SRC.map((_, i) => {

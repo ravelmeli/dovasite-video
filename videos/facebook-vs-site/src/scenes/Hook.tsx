@@ -5,10 +5,10 @@
 import React from 'react';
 import { AbsoluteFill, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import { BEAT, SCENES } from '../timeline';
-import { C, FONT, MARGIN } from '../theme';
+import { C, FONT } from '../theme';
 import { EASE, mix, ramp } from '../lib/Polish';
-import { Hl, SceneOut } from '../ui';
-import { Float, Words } from '../fx';
+import { SceneOut } from '../ui';
+import { Float } from '../fx';
 import { SocialCard } from './Cards';
 
 const LAND = BEAT.stampLand; // stamp hits the card
@@ -47,43 +47,10 @@ export const Hook: React.FC = () => {
   const zeroRed = drain >= 1;
   const dim = ramp(frame, LAND, 14, EASE.out);
 
-  // headline: "Si Facebook ferme ta page…" → "Page suspendue = 0 client"
-  const swapOut = ramp(frame, BEAT.perds - 2, 6, EASE.exit);
-  const swap = ramp(frame, BEAT.perds + 4, 10, EASE.out);
-  const mark = ramp(frame, BEAT.perds + 34, 12, EASE.swift);
 
   return (
     <SceneOut at={SCENES.hook.to - 10} dur={10}>
       <AbsoluteFill style={{ transform: `translateY(${shake.toFixed(2)}px)` }}>
-        {/* headline A */}
-        <div
-          style={{
-            position: 'absolute', left: MARGIN, right: 140, top: 250, opacity: 1 - swapOut,
-            transform: `translateY(${(-30 * swapOut).toFixed(1)}px)`,
-            font: `700 92px/1.06 ${FONT.title}`, letterSpacing: '-0.02em', color: C.ink,
-          }}
-        >
-          <div><Words text="Si Facebook" at={-4} /></div>
-          <div><Words text="ferme ta page…" at={BEAT.ferme - 6} /></div>
-        </div>
-        {/* headline B */}
-        {swap > 0 && (
-          <div
-            style={{
-              position: 'absolute', left: MARGIN, right: 140, top: 250,
-              font: `700 92px/1.06 ${FONT.title}`, letterSpacing: '-0.02em', color: C.ink,
-            }}
-          >
-            <div><Words text="Page suspendue" at={BEAT.perds + 4} /></div>
-            <div>
-              <Words text="=" at={BEAT.perds + 12} />{' '}
-              <Hl p={mark}>
-                <Words text="0 client" at={BEAT.perds + 16} wordStyle={(i) => (i === 0 ? { fontFamily: FONT.body } : undefined)} />
-              </Hl>
-            </div>
-          </div>
-        )}
-
         {/* page card */}
         <div
           style={{

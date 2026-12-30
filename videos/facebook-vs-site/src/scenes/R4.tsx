@@ -9,7 +9,7 @@ import { useCurrentFrame } from 'remotion';
 import { BEAT, SCENES } from '../timeline';
 import { C, FONT } from '../theme';
 import { EASE, mix, ramp } from '../lib/Polish';
-import { Headline, Icon, Pop, SceneOut, cardStyle } from '../ui';
+import { Icon, Pop, SceneOut, cardStyle } from '../ui';
 
 const CARD = { left: 110, top: 660, w: 860, h: 560 };
 const SWING = BEAT.unSite - 4;
@@ -81,12 +81,11 @@ export const R4: React.FC = () => {
 
   return (
     <SceneOut at={SCENES.r4.to - 12}>
-      <Headline at={SCENES.r4.from + 5} l1="Pas de site," l2="" hl="pas de confiance" size={84} />
 
       {/* order value */}
       <div style={{ position: 'absolute', left: 0, right: 0, top: 545, display: 'flex', justifyContent: 'center' }}>
         <Pop at={BEAT.payer - 6}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 14, background: C.ink, color: '#fff', borderRadius: 40, padding: '14px 30px', font: `600 36px ${FONT.body}` }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 14, background: C.ink, color: '#fff', borderRadius: 40, padding: '14px 30px', boxShadow: '0 0 0 2px rgba(255,255,255,0.16), 0 18px 40px rgba(0,0,0,0.35)', font: `600 36px ${FONT.body}` }}>
             Commande : <span style={{ color: C.lime, fontWeight: 700 }}>200&#8239;000 FCFA</span>
           </div>
         </Pop>

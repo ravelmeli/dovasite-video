@@ -15,6 +15,7 @@ const FACES: [string, number, string][] = [
   ['Poppins', 700, 'poppins-latin-700-normal.woff2'],
 ];
 let fontsPromise: Promise<void> | null = null;
+export const getFontsPromise = () => fontsPromise;
 export const useFonts = () => {
   useState(() => {
     if (!fontsPromise) {

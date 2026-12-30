@@ -92,7 +92,6 @@ export const R3: React.FC = () => {
   return (
     <SceneOut at={SCENES.r3.to - 12}>
       <div style={{ position: 'absolute', inset: 0, transformOrigin: '515px 622px', transform: `scale(${(zoom + 0.03 * clickPush).toFixed(4)})` }}>
-      <Headline at={SCENES.r3.from + 5} l1="Introuvable" l2="sur " hl="Google" />
 
       {/* search bar */}
       <Grow at={SCENES.r3.from + 24} dur={18} style={{ position: 'absolute', left: MARGIN, right: 140, top: 560 }}>

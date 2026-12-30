@@ -4,8 +4,9 @@ import { z } from 'zod';
 import { BEAT, SCENES, TOTAL, s } from './timeline';
 import { Paper, useFonts } from './ui';
 import { Iris, WHIP_LEAD, WHIP_LEN, whipP } from './fx';
-import { EASE, SpeedBlur } from './lib/Polish';
-import { Captions } from './Captions';
+import { EASE, SpeedBlur, ramp } from './lib/Polish';
+import { VoiceText } from './VoiceText';
+import { SCENE_TONE, Silk } from './tone';
 import { Hook } from './scenes/Hook';
 import { Constat } from './scenes/Constat';
 import { SectionLabel } from './scenes/SectionLabel';
@@ -59,7 +60,12 @@ const SFX: [string, number, number, number?, number?][] = [
     ['fs-388958.mp3', c + 21, 0.35] as [string, number, number],
   ]),
   // whip-pans
-  ...[SCENES.constat.from, SCENES.solution.from, SCENES.cta.from].map((c) => ['fs-878248.mp3', c - 3, 0.5] as [string, number, number]),
+  ['fs-878248.mp3', SCENES.solution.from - 3, 0.5],
+  // push-through cuts: rising whoosh into the object, low thump as the new shot lands
+  ...[SCENES.constat.from, SCENES.cta.from].flatMap((c) => [
+    ['fs-60030.mp3', c - 9, 0.4] as [string, number, number],
+    ['fs-879272.mp3', c, 0.22] as [string, number, number],
+  ]),
 ];
 
 // peak-normalised copies (−1 dBFS) of the quiet files; volumes below are set for these copies
@@ -70,22 +76,63 @@ const NORM: Record<string, string> = {
 };
 
 const VOICE_END = s(68.45);
-// reason cuts are hidden under the lime iris; the other cuts are vertical whip-pans
+// reason cuts are hidden under the lime iris; R4 → solution is a vertical whip-pan;
+// hook → constat and solution → cta are "flou → coupe → flou" pushes THROUGH an object:
+// the outgoing shot accelerates into it (ease-in, ×2.3, blur), the cut lands on the blur peak,
+// the incoming shot arrives small and blurred and keeps moving forward (0.72 → 1, ease-out).
 const CUTS = [SCENES.r1.from, SCENES.r2.from, SCENES.r3.from, SCENES.r4.from];
-const WHIPS: number[] = [SCENES.constat.from, SCENES.solution.from, SCENES.cta.from];
+const WHIPS: number[] = [SCENES.solution.from];
+const ZOOMS: Record<number, { x: number; y: number }> = {
+  [SCENES.constat.from]: { x: 540, y: 985 }, // into the suspended page card
+  [SCENES.cta.from]: { x: 540, y: 1140 }, // into the site card
+};
+const Z_OUT = 9;
+const Z_IN = 11;
+// content shift per scene: the top band (y 290–620) now belongs to the voice text
+const SHIFT: Record<keyof typeof SCENES, number> = { hook: 80, constat: 0, r1: 80, r2: 80, r3: 80, r4: 80, solution: 100, cta: 0 };
 const H = 1920;
-// vertical offset of a scene (null = not rendered). Whip: both scenes ride one continuous strip.
-const sceneY = (key: keyof typeof SCENES, f: number): number | null => {
+type Cam = { y: number; z: number; blur: number; ox: number; oy: number };
+// camera of a scene at frame f (null = not rendered)
+const sceneCam = (key: keyof typeof SCENES, f: number): Cam | null => {
   const sc = SCENES[key];
   const inWhip = WHIPS.includes(sc.from);
   const outWhip = WHIPS.includes(sc.to);
+  const inZoom = ZOOMS[sc.from];
+  const outZoom = ZOOMS[sc.to];
   const start = sc.from - (inWhip ? WHIP_LEAD : 0);
   const stop = sc.to + (outWhip ? WHIP_LEN - WHIP_LEAD : 0);
   if (f < start || f >= stop) return null;
-  if (inWhip && f < start + WHIP_LEN) return H * (1 - whipP(f - start));
-  if (outWhip && f >= sc.to - WHIP_LEAD) return -H * whipP(f - (sc.to - WHIP_LEAD));
-  return 0;
+  // permanent slow push (the camera is never still)
+  const push = 1 + 0.06 * EASE.smooth(Math.max(0, Math.min(1, (f - sc.from) / (sc.to - sc.from))));
+  const cam: Cam = { y: 0, z: push, blur: 0, ox: 540, oy: 900 };
+  if (inWhip && f < start + WHIP_LEN) cam.y = H * (1 - whipP(f - start));
+  if (outWhip && f >= sc.to - WHIP_LEAD) cam.y = -H * whipP(f - (sc.to - WHIP_LEAD));
+  if (inZoom && f < sc.from + Z_IN) {
+    const v = ramp(f, sc.from, Z_IN, EASE.snappy);
+    cam.z *= 0.72 + 0.28 * v;
+    cam.blur = 26 * (1 - v);
+  }
+  if (outZoom && f >= sc.to - Z_OUT) {
+    const u = ramp(f, sc.to - Z_OUT, Z_OUT, (t) => t * t * t);
+    cam.z *= 1 + 1.3 * u;
+    cam.blur = 30 * u;
+    cam.ox = outZoom.x;
+    cam.oy = outZoom.y;
+  }
+  return cam;
 };
+
+const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
+const musicLevel = (f: number) =>
+  interpolate(f, [0, 15, VOICE_END, VOICE_END + 20, TOTAL - 40, TOTAL - 1], [0, 0.085, 0.085, 0.2, 0.2, 0], clamp) *
+  // silence before the reveal (« beaucoup moins. » … « Alors, »)
+  interpolate(f, [s(49.55), s(49.7), s(50.15), s(50.3)], [1, 0, 0, 1], clamp);
+// 0 = full music, 1 = muffled (low-pass copy)
+const muffle = (f: number) =>
+  Math.max(
+    interpolate(f, [s(31.9), s(32.2), s(35.0), s(35.4)], [0, 1, 1, 0], clamp), // search typed on screen
+    interpolate(f, [TOTAL - 95, TOTAL - 75], [0, 1], clamp), // outro
+  );
 
 export const Video: React.FC<z.infer<typeof schema>> = ({ bgm }) => {
   useFonts();
@@ -93,39 +140,39 @@ export const Video: React.FC<z.infer<typeof schema>> = ({ bgm }) => {
   return (
     <AbsoluteFill>
       <Paper />
-      {SHOTS.map(({ key, C }) => {
-        const y0 = sceneY(key, frame);
-        if (y0 === null) return null;
-        const sc = SCENES[key];
-        const vy = (sceneY(key, frame + 0.5) ?? y0) - (sceneY(key, frame - 0.5) ?? y0);
-        // slow continuous push-in over the whole scene (camera never fully still)
-        const push = 1 + 0.04 * EASE.smooth(Math.max(0, Math.min(1, (frame - sc.from) / (sc.to - sc.from))));
+      {SHOTS.map(({ key, C }, i) => {
+        const cam = sceneCam(key, frame);
+        if (cam === null) return null;
+        const vy = (sceneCam(key, frame + 0.5)?.y ?? cam.y) - (sceneCam(key, frame - 0.5)?.y ?? cam.y);
         return (
           <SpeedBlur key={key} vx={0} vy={vy} amount={0.085} max={64}>
-            <AbsoluteFill style={{ transform: `translateY(${y0.toFixed(2)}px) scale(${push.toFixed(4)})`, transformOrigin: '50% 46%' }}>
-              <C />
+            <AbsoluteFill
+              style={{
+                transform: `translateY(${cam.y.toFixed(2)}px) scale(${cam.z.toFixed(4)})`,
+                transformOrigin: `${cam.ox}px ${cam.oy}px`,
+                filter: cam.blur > 0.3 ? `blur(${cam.blur.toFixed(2)}px)` : undefined,
+              }}
+            >
+              <Silk tone={SCENE_TONE[key]} seed={i} />
+              <AbsoluteFill style={{ transform: `translateY(${SHIFT[key]}px)` }}>
+                <C />
+              </AbsoluteFill>
             </AbsoluteFill>
           </SpeedBlur>
         );
       })}
+      <VoiceText />
       <SectionLabel />
       {CUTS.map((cut, i) => (
         <Iris key={i} cut={cut} n={i + 1} slot={{ x: 420 + i * 80 + 35, y: 205 }} />
       ))}
-      <Captions />
 
       <Audio src={staticFile('audio/voix-off.wav')} volume={0.9} />
       {bgm && (
-        <Audio
-          src={staticFile('audio/bgm.mp3')}
-          loop
-          volume={(f) =>
-            interpolate(f, [0, 15, VOICE_END, VOICE_END + 20, TOTAL - 40, TOTAL - 1], [0, 0.075, 0.075, 0.2, 0.2, 0], {
-              extrapolateLeft: 'clamp',
-              extrapolateRight: 'clamp',
-            })
-          }
-        />
+        <>
+          <Audio src={staticFile('audio/bgm.mp3')} loop volume={(f) => musicLevel(f) * (1 - muffle(f))} />
+          <Audio src={staticFile('audio/bgm-lp.mp3')} loop volume={(f) => musicLevel(f) * muffle(f) * 1.35} />
+        </>
       )}
       {SFX.map(([file, at, vol, start = 0, len], i) => (
         <Sequence key={i} from={Math.max(0, at)} durationInFrames={len ?? 45} layout="none">

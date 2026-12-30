@@ -7,7 +7,7 @@ import { spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import { BEAT, SCENES } from '../timeline';
 import { C, FONT } from '../theme';
 import { EASE, bezier, mix, ramp } from '../lib/Polish';
-import { Headline, Icon, Pop, SceneOut } from '../ui';
+import { Icon, Pop, SceneOut } from '../ui';
 import { Float } from '../fx';
 import { SiteCard, SocialCard } from './Cards';
 
@@ -84,7 +84,6 @@ export const R1: React.FC = () => {
 
   return (
     <SceneOut at={SCENES.r1.to - 12}>
-      <Headline at={SCENES.r1.from + 5} l1="Ta page n’est" l2="" hl="pas à toi" />
 
       <div
         style={{

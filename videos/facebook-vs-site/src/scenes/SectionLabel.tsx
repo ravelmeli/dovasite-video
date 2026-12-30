@@ -8,19 +8,21 @@ import { BEAT, SCENES } from '../timeline';
 import { C, FONT, MARGIN } from '../theme';
 import { EASE, SpeedBlur, bezier, mix, ramp } from '../lib/Polish';
 import { WHIP_LEAD, WHIP_LEN, whipP } from '../fx';
+import { INK, toneAt } from '../tone';
 
 const REVEAL = BEAT.voici + 2;
 const DEMOTE = BEAT.demote;
 const HERO = 160;
 const LABEL_SCALE = 0.3; // ≈48px label
 const SLOT = { x: MARGIN, y: 205 };
-const CENTER = { x: 540, y: 1080 };
+const CENTER = { x: 540, y: 1200 };
 const DEMOTE_EASE = bezier(0.6, 0, 0.18, 1);
 // each step fills as the reason iris lands in it (cut + hold + shrink)
 const STEPS = [SCENES.r1.from, SCENES.r2.from, SCENES.r3.from, SCENES.r4.from].map((c) => c + 19);
 
 export const SectionLabel: React.FC = () => {
   const frame = useCurrentFrame();
+  const ink = INK[toneAt(frame)];
   if (frame < REVEAL || frame >= SCENES.solution.from - WHIP_LEAD + WHIP_LEN) return null;
 
   const demAt = (f: number) => ramp(f, DEMOTE, 26, DEMOTE_EASE);
@@ -44,14 +46,14 @@ export const SectionLabel: React.FC = () => {
             position: 'absolute', left: x, top: y,
             transform: `translate(${(-(1 - dem) * 50).toFixed(3)}%, -50%) scale(${scale.toFixed(4)})`,
             transformOrigin: 'left center', whiteSpace: 'nowrap',
-            font: `700 ${HERO}px/1 ${FONT.title}`, letterSpacing: '-0.03em', color: C.ink,
+            font: `700 ${HERO}px/1 ${FONT.title}`, letterSpacing: '-0.03em', color: ink.text,
             clipPath: `inset(-20% -5% ${((1 - rise) * 100).toFixed(2)}% -5%)`,
           }}
         >
           <span style={{ display: 'inline-block', transform: `translateY(${((1 - rise) * 60).toFixed(1)}px)` }}>
             <span
               style={{
-                display: 'inline-block', fontFamily: FONT.body, background: C.lime, borderRadius: 26,
+                display: 'inline-block', fontFamily: FONT.body, background: C.lime, color: C.ink, borderRadius: 26,
                 padding: '0 34px', marginRight: 24,
               }}
             >
@@ -67,8 +69,8 @@ export const SectionLabel: React.FC = () => {
           {STEPS.map((st, i) => {
             const fill = ramp(frame, st, 8, EASE.out);
             return (
-              <div key={i} style={{ width: 70, height: 12, borderRadius: 6, background: C.dotOff, overflow: 'hidden' }}>
-                <div style={{ width: '100%', height: '100%', background: C.ink, transformOrigin: 'left', transform: `scaleX(${fill.toFixed(4)})` }} />
+              <div key={i} style={{ width: 70, height: 12, borderRadius: 6, background: ink.track, overflow: 'hidden' }}>
+                <div style={{ width: '100%', height: '100%', background: ink === INK.forest ? C.lime : C.ink, transformOrigin: 'left', transform: `scaleX(${fill.toFixed(4)})` }} />
               </div>
             );
           })}
